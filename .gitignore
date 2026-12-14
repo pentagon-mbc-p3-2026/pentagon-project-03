@@ -1,0 +1,85 @@
+# 환경변수; 예제는 추적 가능
+.env
+.env.*
+!.env.example
+
+# Python 환경·캐시
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.ipynb_checkpoints/
+
+# JavaScript·빌드·테스트 결과
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# OS·개인 IDE·로그
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.log
+logs/
+
+# 로컬 DB; SQL 스키마·텍스트 Fixture는 제외하지 않음
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# 원본·대용량·제출 산출물: 경로 우선 정책
+data/raw/
+data/large/
+data/processed/large/
+analysis/data/raw/
+analysis/data/large/
+database/local/
+artifacts/
+media/raw/
+media/video/
+reports/submissions/
+*.pbix
+*.pbit
+
+# 서비스 계정 JSON 등 비밀키 전용 경로
+secrets/
+.secrets/
+credentials/
+service-account-keys/
+
+# CSV·JSON·PDF·이미지·영상 전체 확장자를 일괄 차단하지 않음.
+# 제외 경로 밖의 대용량 파일도 승인 없이 추적하지 않는다.
+
+# Private keys and credential containers
+*.key
+*.pem
+*.p12
+*.pfx
+*.ppk
+*.jks
+*.keystore
