@@ -13,13 +13,21 @@
 | chore/* | 개발 환경·설정 / 최신 develop |
 | hotfix/* | 긴급 수정 / 최신 main |
 
-일반 PR Base는 develop이다. 검수된 develop → main PR로 안정 버전을 반영한다. main 및 develop 직접 Push를 금지한다. 최초 브랜치 등록 등 명시적으로 승인된 관리 작업만 예외다. hotfix는 main 대상 PR로 검수하고 동일 수정의 develop 반영도 작업 브랜치와 별도 PR로 진행한다.
+일반 PR Base는 develop이다. 검수된 develop → main PR로 안정 버전을 반영한다. main 및 develop 직접 Push를 금지한다. Force Push를 금지한다. hotfix는 main 대상 PR로 검수하고 동일 수정의 develop 반영도 작업 브랜치와 별도 PR로 진행한다.
 
 작성자 외 최소 1명 리뷰 및 사람 승인 후 Merge한다. 이는 팀 운영 정책이며 GitHub Free Private 저장소에서 기술적으로 강제된 상태로 가정하지 않는다. [GitHub 보호 브랜치 지원 범위](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)를 참고한다.
 
+## 팀원 자율 개발과 승인 범위
+
+팀원은 자신의 담당 업무와 합의된 범위에서 작업 Branch를 자율 생성·관리하며 개인별 고정 Branch를 강제하지 않는다. 담당 업무의 일상적인 AI 구현, Stage, Commit, Push는 해당 업무 담당자의 유효한 승인 범위를 따른다. 이미 승인된 범위는 유지하되 범위를 벗어나는 작업은 실행 전에 확인한다.
+
+공통 DB Schema, API Contract, 다른 팀원의 작업, 신규 의존성, 권한, 외부 공개, 비용 및 배포는 관련 담당자와 별도로 협의하고 승인받는다. 데이터 삭제, Branch 삭제, Git 이력 재작성, 외부 서비스 이용 및 GCP 설정도 별도 사전 승인이 필요하다. PR 생성과 Merge는 개별 작업의 승인 범위를 확인하고 Merge는 작성자 외 최소 1명 교차 검수와 사람 승인 이후 수행한다.
+
+작업 시작 전 작업 ID·Branch·기준 SHA·허용 변경 범위·완료 기준을 확인한다. 승인 없는 Git 변경 작업은 금지하며 문서 수정 허가를 Stage / Commit / Push / PR / Merge 허가로 해석하지 않는다. 초기 브랜치 등록 예외가 남아 있는 PR 템플릿 문구는 초기 구축 당시 기록으로 구분하며, 지속 운영에서는 main/develop 직접 Push 금지 정책을 따른다.
+
 ## 계정과 WORKSPACE
 
-팀원별 계정을 사용하며 계정·비밀번호를 공유하지 않는다. 권한 목표는 DOMI Admin(Organization Owner), 팀원 4명 Write, 강사님 Read다. 5명에게 초대가 발송되었으나 수락·개별 저장소 권한 부여·팀원별 접근 검증은 아직 완료되지 않았다.
+팀원별 계정을 사용하며 계정·비밀번호를 공유하지 않는다. 권한 목표는 DOMI Admin(Organization Owner), 팀원 4명 Write, 강사님 Read다. 5명 초대 발송 및 이전 화면의 팀원 4명 Write 설정 확인은 DOMI 제공 정보다. 실제 공동 개발 시험과 강사님 권한은 미검증이며 최신 확인 범위는 [README](README.md)를 따른다.
 
 DOMI Windows 프로젝트 작업은 `C:\WORKSPACE` 내부에서만 한다. `C:\Users\EZ`에서는 Clone, Git 초기화, 프로젝트 파일·패키지·가상환경·테스트 파일 생성, 앱 실행용 작업 디렉터리 사용을 금지한다. OS 사용자 설정·인증 저장소는 프로젝트 경로와 구분한다. 팀원은 Windows/macOS에 맞는 WORKSPACE 경로를 사용하며 DOMI 절대 경로를 강제하지 않는다. 팀 공통 기준은 Git Repository Root다.
 
@@ -31,7 +39,7 @@ UTF-8로 문서를 저장하고 기존 파일의 줄바꿈을 불필요하게 �
 
 ## Windows PowerShell 작업 절차
 
-아래는 향후 사용 예시이다. 이번 초기화 승인은 로컬 작성·검증까지이며 Commit / Push / PR / Merge는 DOMI 별도 승인 전 실행하지 않는다. 팀원 경로는 개인 환경에 따라 다를 수 있으나 WORKSPACE 내부를 사용한다. `C:\Users\EZ`에서 프로젝트 작업을 하지 않는다.
+아래는 작업별 승인 범위 안에서 사용하는 절차 예시다. 해당 업무 담당자의 유효한 승인 범위를 먼저 확인하고 허용되지 않은 단계는 실행하지 않는다. 팀원 경로는 개인 환경에 따라 다를 수 있으나 WORKSPACE 내부를 사용한다. `C:\Users\EZ`에서 프로젝트 작업을 하지 않는다.
 
 ### 1. 작업 경로와 Git 상태
 
@@ -59,7 +67,7 @@ git switch -c docs/GH-XX-topic
 git status --short --branch
 ```
 
-예상 결과: 최신 develop에서 새 작업 브랜치가 생성된다. 예시 ID·이름은 실제 작업으로 바꾼다. 로컬 develop이 없다면 fetch 이후 `git switch --track origin/develop`을 사용한다. 충돌·분기·동기화 실패 시 중단·보고하며 강제 Reset/Push하지 않는다. 이번 초기화에서는 준비된 chore/repository-setup을 유지한다.
+예상 결과: 최신 develop에서 새 작업 브랜치가 생성된다. 예시 ID·이름은 실제 작업으로 바꾼다. 로컬 develop이 없다면 fetch 이후 `git switch --track origin/develop`을 사용한다. 충돌·분기·동기화 실패 시 중단·보고하며 강제 Reset/Push하지 않는다. 기존 작업 Branch가 있으면 재사용 여부를 확인하고 임의 삭제하거나 덮어쓰지 않는다.
 
 ### 4~5. 개발·자체 테스트·변경 기록
 
@@ -105,7 +113,7 @@ GitHub에서 작업 브랜치 → develop PR을 만들고 [PR 템플릿](.github
 
 모든 Commit 전 VS Code Source Control의 Changes와 Git Diff에서 생성·수정·삭제 파일, 변경 이유·범위, 의도하지 않은 변경, 비밀정보, 팀원 영향을 확인한다. Changes는 영구 기록이 아니므로 구체적인 Commit 제목, 상세 설명, CHANGELOG를 모두 작성한다. 제목은 `<type>: <actual change summary>`이며 type은 feat / fix / docs / test / chore / refactor / security / perf를 사용한다. `update`, `changes`, `test`, `fix stuff`, `done`, `final` 같은 모호한 제목은 금지한다.
 
-모든 Commit Description에 Task, Author, Date, Purpose, Changes, Verification, Impact, Pending을 작성한다. 실제 작업자·날짜·변경 이유·주요 파일·실행한 테스트와 결과·영향·미해결 사항을 기록한다. 미실행 테스트는 미실행으로 구분하고 인간 승인·검수를 AI가 대신 주장하지 않는다. 상세 양식과 절차는 아래 양식을 따른다.
+모든 Commit Description에 Task, Author, Date, AI Assistance, Human Approval, Purpose, Changes, Verification, Impact, Pending을 작성한다. 실제 작업자·날짜·변경 이유·주요 파일·실행한 테스트와 결과·영향·미해결 사항을 기록한다. 미실행 테스트는 미실행으로 구분하고 인간 승인·검수를 AI가 대신 주장하지 않는다. 상세 양식과 절차는 아래 양식을 따른다.
 
 모든 코드·문서 변경은 CHANGELOG의 Unreleased에 실제 변경과 이유를 기록한다. Added / Changed / Fixed / Removed / Security를 사용하고 기존 이력을 보존하며 승인 전 정식 Release를 생성하지 않는다. 변경 없는 조회는 CHANGELOG 수정이 필요 없다. 파일 변경 없는 브랜치 등록·권한 설정·배포 등은 작업일지에 기록한다.
 
@@ -113,7 +121,7 @@ Push 전 Branch·Remote·Commit Hash·제목·상세 설명·CHANGELOG·Working 
 
 PR에는 작업 ID·담당자·목적·실제 변경·주요 파일·변경 이유·테스트 방법과 결과·데이터 및 보안 영향·팀원 영향·CHANGELOG·미해결 사항·리뷰 요청을 포함한다. 일반 PR Base는 develop이며 작성자 외 최소 1명 교차 검수와 사람 승인 후 Merge한다.
 
-주요 Git 작업 후 작업 ID·실제 날짜와 시간(시간대 포함)·작업자·내용·Branch·Commit Hash·PR URL·테스트 결과·승인 상태·오류 및 미해결 사항·다음 작업을 작업일지에 남긴다. 생성되지 않은 Commit이나 PR은 없음으로 기록한다. 작업일지는 승인된 팀 기록 위치를 사용하며 작업 보고서는 README의 Google Drive 기준을 따른다. 이번 QA 보고는 대화로 제공하고 Drive에는 업로드하지 않는다.
+주요 Git 작업 후 작업 ID·실제 날짜와 시간(시간대 포함)·작업자·내용·Branch·Commit Hash·PR URL·테스트 결과·승인 상태·오류 및 미해결 사항·다음 작업을 작업일지에 남긴다. 생성되지 않은 Commit이나 PR은 없음으로 기록한다. 작업일지는 승인된 팀 기록 위치를 사용하며 작업 보고서는 README의 Google Drive 기준을 따른다. 보고와 외부 기록의 위치·권한은 개별 작업의 승인 범위를 따른다.
 
 ### Commit Description 양식
 
@@ -121,6 +129,8 @@ PR에는 작업 ID·담당자·목적·실제 변경·주요 파일·변경 이�
 Task:
 Author:
 Date:
+AI Assistance:
+Human Approval:
 
 Purpose:
 - 작업 목적 및 변경 이유
@@ -144,7 +154,7 @@ Pending:
 
 ### Push 검증 예시
 
-아래 명령은 향후 승인된 작업에서 사용한다. 현재 QA에서는 Push하지 않는다.
+아래 명령은 해당 업무 담당자가 Push를 승인한 작업 Branch에서만 사용한다. 예시 Branch명을 실제 승인 대상과 대조한다.
 
 ```powershell
 git branch --show-current
@@ -169,7 +179,7 @@ git branch -vv
 
 ## 공통 줄바꿈과 비밀정보 파일
 
-Repository Root의 `.gitattributes`를 공통 줄바꿈 기준으로 사용한다. 기본은 `text=auto`, 지정된 문서·소스·설정·`.sh`·`.ps1`은 LF, `.bat`·`.cmd`는 CRLF이며 지정된 이미지·PDF·압축·영상·DB·PBIX는 binary다. 바이너리 속성은 Git 추적 허가를 의미하지 않는다. 파일은 UTF-8로 작성하며 기존 파일을 일괄 변환하지 않는다. 속성 추가만으로 현재 작업 파일의 바이트나 인코딩이 자동 변경되지는 않는다. 향후 승인된 Stage/Checkout에서 줄바꿈이 정규화될 수 있으므로 Diff를 확인한다. Global/System Git 설정 변경과 `git add --renormalize`는 이번 범위에서 실행하지 않는다. macOS 실제 실행 검증은 NOT TESTED다.
+Repository Root의 `.gitattributes`를 공통 줄바꿈 기준으로 사용한다. 기본은 `text=auto`, 지정된 문서·소스·설정·`.sh`·`.ps1`은 LF, `.bat`·`.cmd`는 CRLF이며 지정된 이미지·PDF·압축·영상·DB·PBIX는 binary다. 바이너리 속성은 Git 추적 허가를 의미하지 않는다. 파일은 UTF-8로 작성하며 기존 파일을 일괄 변환하지 않는다. 속성 추가만으로 현재 작업 파일의 바이트나 인코딩이 자동 변경되지는 않는다. 향후 승인된 Stage/Checkout에서 줄바꿈이 정규화될 수 있으므로 Diff를 확인한다. Global/System Git 설정 변경과 `git add --renormalize`는 별도 승인 없이 실행하지 않는다. macOS 실제 실행 검증을 하지 않았다면 NOT TESTED로 기록한다.
 
 비밀정보 전용 경로 정책에 더해 `.key`, `.pem`, `.p12`, `.pfx`, `.ppk`, `.jks`, `.keystore`를 제외한다. 공개 인증서 등 예외도 자동 허용하거나 강제 추가하지 않고 파일 내용·공개 권한 검토와 DOMI 승인을 받는다. `.gitignore`는 이미 추적된 비밀을 제거하지 않으며 모든 유출을 방지하지 않는다.
 
