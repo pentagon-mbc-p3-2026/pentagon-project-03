@@ -6,6 +6,8 @@
 
 ### Added
 
+- 2026-12-16 · V1.0 후보 수와 상세 표본의 혼동 및 구버전 JSON 재사용을 점검하기 위해 데이터 검증, 수치 검산, 임시 사본 호환성 검사와 단위 테스트를 추가했다. [검수 안내](docs/QA_GUIDE.md)
+
 - 2026-12-14 (Final Repository Hardening): .gitattributes를 생성하여 Windows/macOS 협업의 텍스트 줄바꿈과 바이너리 처리 기준을 Repository 단위로 명시.
 
 - 2026-12-14: frontend, backend, database, analysis, content, tests, scripts, docs, .github/workflows 및 빈 폴더용 .gitkeep 생성.
