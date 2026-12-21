@@ -14,6 +14,7 @@
 
 ### Changed
 
+- 2026-12-21 (DEV-01-README-REFRESH): README를 공개용 프로젝트 소개, 연구 질문, 팀 역할, Static-first Hybrid 설계, 실제 원격 폴더 구조, 데이터 흐름, 개발·검수 절차 및 현황으로 개편. 로컬 개발 상태와 원격 등록 상태를 구분.
 - 2026-12-14 (DEV-01 / DEV-02 / GH-23): AGENTS.md의 초기화 전용 Branch·Commit·로컬 작성 제한을 개별 작업 명세 확인 규칙으로 교체하여 후속 개발과의 충돌을 제거. 프로젝트 목적과 기존 코드·데이터·비밀정보 보호 규칙은 유지.
 - GH-23: README.md에 PR #1 develop 통합 SHA·병합 시각·이전 18개 파일 검증 기록과 전체 환경 PARTIAL 상태를 반영. DOMI 제공 승인·권한 정보와 독립 미검증 사항을 구분하여 구축 완료 범위의 오해를 방지.
 - GH-23: AGENTS.md, CONTRIBUTING.md, README.md에 팀원별 작업 Branch 자율 관리, 업무 담당자의 유효한 승인, 공통 영향 변경의 별도 협의·승인을 명시. 초기 관리 작업 예외와 현재 운영을 구분하고 main/develop 직접 Push 및 Force Push 금지를 유지.
@@ -40,6 +41,8 @@
 
 ### Security
 
+- 2026-12-21 (DEV-01-README-REFRESH-R1): AGENTS.md, CONTRIBUTING.md, SECURITY.md 및 PR 템플릿의 PUBLIC 운영 문구를 통일하고, 승인된 WORKSPACE·기존 Worktree 보호·단계별 Git 승인·개인정보 및 내부 링크 공개 방지 기준을 정정. .gitignore 및 애플리케이션 코드는 변경하지 않음.
+- 2026-12-21 (DEV-01-README-REFRESH): 공개용 README에서 내부 저장 위치 및 개인 식별 정보의 직접 참조를 제외하고, 승인된 자료만 등록하는 원칙과 공개 전 검수를 명시. 기존 보안 정책은 유지.
 - 2026-12-14 (Final Repository Hardening): .gitignore에 *.key, *.pem, *.p12, *.pfx, *.ppk, *.jks, *.keystore를 추가하여 기존 전용 경로 밖 비밀키·인증 컨테이너의 우발적 추가 위험을 줄임. 기존 규칙은 보존.
 - SECURITY.md와 공통 운영 문서에 공개 인증서 예외의 내용·공개 권한 검토 및 DOMI 승인, 기존 추적 비밀과 모든 유출을 막을 수 없는 ignore 한계를 명시. 이전 QA의 경로 밖 확장자 제한 기록은 당시 상태의 이력으로 보존.
 
