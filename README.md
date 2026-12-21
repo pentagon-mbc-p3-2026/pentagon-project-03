@@ -7,7 +7,7 @@
 
 | Project | Updated | Development | Publication |
 | --- | --- | --- | --- |
-| Data Journalism | 2026-12-21 (KST) | Local implementation approved | Approval pending |
+| Data Journalism | 2026-12-21 (KST) | Local synthetic validation reported | Approval pending |
 
 ## Project Overview
 
@@ -38,20 +38,20 @@ TEAM PENTAGON은 게임 시장의 공급 변화, 가격 접근성, 한국어 지
 | Team Lead / Data | 연구 범위 조율, 수집·정제, 공통 데이터셋, 데이터 사전 |
 | Analytics | 분석 기법, 통계, Power BI, 차트 및 수치 검증 |
 | Development | 웹 아키텍처, UI/UX, Frontend, Backend, GitHub, 통합 |
-| News Content (2 members) | 기사, AI 뉴스 영상, 뉴스저널, 콘텐츠 검수 |
+| News Content (2 members) | AI 뉴스 영상 공동 제작, 기사·뉴스저널 제작 및 콘텐츠 검수 협업 |
 | All Members | 교차 검수, 결과 확인, 발표 |
 
 강사는 교육 과정의 지도 및 검수 역할을 수행합니다. 개인 정보는 공개 범위 확인 후에만 포함합니다.
 
 ## User Experience
 
-**PLANNED / 로컬 첫 구현 범위**
+**ACTUAL — 로컬 합성 데이터 검증 보고 / PLANNED — 최종 사용자 경험**
 
-Digital Rain 인트로(스킵·모션 감소 옵션) → Cyberpunk City 허브 → DATA WORLD → 인터랙티브 차트 → 허브 복귀.
+목표 화면 흐름: Digital Rain 인트로(스킵·모션 감소 옵션) → Cyberpunk City 허브 → DATA WORLD → 인터랙티브 차트 → 허브 복귀. 로컬 합성 데이터 연동 및 첫 화면 흐름의 시험 결과가 보고되었으며, 전체 목표 화면의 완성·공개를 의미하지 않습니다.
 
 최종 목표는 도시형 탐색 화면을 통해 공급, 가격, 언어, 평가, 선택의 5개 분석 장과 기사·영상·뉴스저널·근거 및 방법을 연결하는 것입니다. 5개 분석 장과 서로 다른 8종 이상의 차트라는 요구사항은 별개입니다.
 
-독자가 차트 값, 단위, 분모, 기간, 출처와 한계를 확인할 수 있도록 하고, 키보드 탐색·모바일 레이아웃·읽기 가능한 데이터 대안을 검수합니다. 실제 구현 및 접근성 시험 결과는 검증 후에 반영합니다.
+독자가 차트 값, 단위, 분모, 기간, 출처와 한계를 확인할 수 있도록 하고, 키보드 탐색·모바일 레이아웃·읽기 가능한 데이터 대안을 검수합니다. 최종 실데이터 UI 및 접근성 종합 시험은 별도 검증 대상입니다.
 
 ## System Architecture
 
@@ -76,14 +76,15 @@ flowchart TD
 - 기존 FastAPI Foundation은 유지하되 Frontend의 필수 런타임 의존성으로 삼지 않습니다.
 - 새로운 API·서비스 DB는 기능적 필요성과 승인을 확인한 뒤 도입합니다.
 - 로컬 구현은 합성 데이터로 먼저 검증하며, 실데이터 제공·공개·배포는 별도 승인을 받습니다.
+- 현재 승인된 전달 규격은 payload 스키마 v1입니다. v2 데이터 후보는 기술 검증 보고가 있으나 계약 변경안과 실제 FE/BE 호환성 검증이 남아 있습니다. 실패 시 제공을 차단하며 이전 Snapshot으로 자동 대체하지 않습니다.
 
 ## Technology Stack
 
 | 영역 | 기술 방향 | 상태 |
 | --- | --- | --- |
-| Frontend | HTML, CSS, Vanilla JavaScript, 로컬 차트 렌더링 | PLANNED — 로컬 착수 승인 |
-| Backend | Python, 기존 FastAPI Foundation | ACTUAL — 기존 로컬 Foundation 보고 / 데이터 제공 확장 PLANNED |
-| Data | Python, Pandas, 검증된 Static JSON, CSV, SHA-256 | ACTUAL — 데이터 인수 검증 보고 / 웹 제공 구현 PLANNED |
+| Frontend | HTML, CSS, Vanilla JavaScript, 로컬 차트 렌더링 | ACTUAL — 로컬 합성 데이터 연동 및 QA 보고; 후속 화면 구현 진행 |
+| Backend | Python, 기존 FastAPI Foundation | ACTUAL — 로컬 합성 Snapshot 생성·검증 보고; 실데이터 제공 HOLD |
+| Data | Python, Pandas, 검증된 Static JSON, CSV, SHA-256 | PARTIAL — v2 후보 기술 검증 보고; 계약 및 실제 제공 승인 대기 |
 | Analytics | Power BI, 공통 집계 기준 | ACTUAL — 분석 구조 인계 보고 / 최종 교차 검증 대기 |
 | Collaboration | Git, GitHub, 업무별 브랜치, PR | ACTUAL |
 | Database | 별도 서비스 DB | HOLD |
@@ -184,8 +185,8 @@ flowchart TD
 | 기간 (2026년) | 목표 | 상태 |
 | --- | --- | --- |
 | 12/14–16 | 기획, Git 기준선, 설계·데이터 검수 | ACTUAL / 일부 PARTIAL |
-| 12/21–22 | 합성 데이터 기반 FE 첫 화면 흐름·차트, BE 검증 Foundation 및 연동 | PLANNED — 로컬 착수 승인 |
-| 12/22–23 | 승인 데이터·차트·콘텐츠 연동 및 통합 QA | PLANNED — 계약 승인 조건 |
+| 12/21–22 | 합성 데이터 기반 FE 첫 화면 흐름·차트, BE 검증 Foundation 및 연동 | ACTUAL — 합성 연동 QA 보고 / 후속 구현 진행 |
+| 12/22–23 | 승인 데이터·차트·콘텐츠 연동 및 통합 QA | PLANNED — 계약·호환성·제공 승인 조건 |
 | 12/24 | 예비 발표 | PLANNED |
 | 12/25–28 | 수정, 최종 QA, 배포·제출 준비 | PLANNED — 승인 조건 |
 | 12/29 | 최종 발표 및 결과 인계 | PLANNED |
@@ -231,8 +232,10 @@ Frontend 미리보기나 FastAPI 실행 명령, 설치 명령, 의존성 버전�
 - 승인된 소스·테스트·문서·경량 공개 자료만 GitHub에 등록합니다. 원본 및 대용량 데이터, PBIX, ZIP, 미승인 기사/영상/저널, 개인정보, 내부 링크·작업 기록은 승인된 비공개 저장 위치에서 관리합니다.
 - API Key, Token, 실제 인증 값 및 환경설정 파일을 올리지 않습니다. `.env.example`은 비밀이 없는 예시 용도입니다.
 - `.gitignore`는 우발적 추적을 줄일 뿐 이미 추적된 정보나 과거 이력을 삭제하지 않습니다. Stage 전 정확한 변경 경로와 파일 내용을 확인합니다.
-- 최소 권한, 개인별 인증, 교차 리뷰, 별도 Git 작업 승인 및 공개 승인 절차를 유지합니다. 공개 저장소에 쓰는 PR 설명과 작업 기록도 같은 안전 기준을 적용합니다.
+- 최소 권한, 개인별 인증, 교차 리뷰, 별도 Git 작업 승인 및 공개 승인 절차를 유지합니다. 내부 작업 자료는 지정된 팀원만 접근 가능한 권한으로 관리하며, 공개 저장소에 쓰는 PR 설명과 작업 기록도 같은 안전 기준을 적용합니다.
 - 문제를 발견하면 추가 공개를 중단하고 승인된 팀의 비공개 연락 채널로 보고합니다. 실제 민감정보를 공개 이슈나 PR에 복사하지 않습니다.
+
+2026-12-21 기준 저장소 단위 기술적 보호 규칙과 Ruleset은 미설정이며, 자동 CI 실행 기록도 확인되지 않았습니다. 상위 조직 규칙은 별도 확인 대상입니다. 수동 단계별 승인 및 독립 리뷰를 생략하지 않습니다.
 
 세부 정책: [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [AGENTS.md](AGENTS.md) · [PR Template](.github/pull_request_template.md) · [CHANGELOG.md](CHANGELOG.md) · [.gitignore](.gitignore) · [.gitattributes](.gitattributes)
 
@@ -242,17 +245,19 @@ Frontend 미리보기나 FastAPI 실행 명령, 설치 명령, 의존성 버전�
 
 | 작업 | 현재 상태 | 근거 범위 |
 | --- | --- | --- |
-| DEV-01/02 | ACTUAL — 원격 확인 및 로컬 Pre-flight PASS 보고 | 저장소 기준선·기존 작업 보호; 공개 정책 보완 PARTIAL |
+| DEV-01/02 | ACTUAL — 문서 PR develop 통합 및 로컬 Pre-flight PASS 보고 | 기존 작업 보호; main 반영 및 최종 승인 대기 |
 | DEV-03 | ACTUAL — Static-first Hybrid 개발 방향 결정 | 로컬 구현 기준; 통합 QA 미실행 |
-| DEV-04 | PARTIAL — 데이터 기술 인수 기록 확인 | Data Contract v0.3 초안 및 실데이터 제공·공개 승인 대기 |
-| DEV-06 | ACTUAL — UX 설계 기반 마련 | 구현 화면 검수 미완료 |
-| DEV-07 | PLANNED — Frontend 로컬 구현 착수 승인 | 첫 합성 Vertical Slice 통합 시험 대기 |
-| DEV-08 | PLANNED — Backend 데이터 제공 기반 구현 착수 승인 | 기존 로컬 FastAPI Foundation 유지; 신규 시험 대기 |
+| DEV-04 | PARTIAL — v2 후보 기술 검증 보고 | Data Contract v0.4 변경안 미승인, 실제 FE/BE v2 호환 NOT TESTED; 실데이터 제공·공개 HOLD |
+| DEV-06 | ACTUAL — UX 설계 및 로컬 화면 검수 보고 | 최종 실데이터 화면·접근성 종합 검수 미완료 |
+| DEV-07 | ACTUAL — 로컬 합성 데이터 연동 QA 보고 / 후속 구현 진행 | 비브라우저 33 PASS 및 별도 브라우저 시험 14 PASS 보고; 실데이터 검증 미실행 |
+| DEV-08 | ACTUAL — 로컬 합성 Snapshot 및 검증 QA 보고 | 자동화 107 PASS 보고; 기존 FastAPI Foundation 유지; 실데이터 공급 HOLD |
 | DEV-09 | HOLD — 서비스 DB | 필요성 검증 및 승인 전 미구축 |
-| DEV-10/11 | PLANNED — 차트·뉴스 콘텐츠 통합 | 8종 웹 차트·최종 콘텐츠 검증 대기 |
+| DEV-10/11 | PARTIAL — 차트 후보 기술 검증 및 콘텐츠 연동 준비 | 실데이터 8종 웹 차트·최종 콘텐츠 교차 검수 대기 |
 | DEV-12/13/14 | NOT TESTED — 최종 통합 QA·배포·인계 | 실제 운영·최종 제출 검증 및 승인 전 |
 
-공개 저장소의 기술 내용은 개발 및 검수의 결과에 따라 갱신됩니다. 로컬 개발 착수 승인은 배포 승인이나 실데이터 공개 승인을 뜻하지 않습니다.
+위 로컬 QA 수치는 12/21 담당자 인계 보고에 근거하며, 서로 다른 시험 범위를 합산한 전체 시스템 합격 수치가 아닙니다. 이 README 갱신에서 실제 소스와 시험을 다시 실행한 것은 아니며, 원격 develop은 여전히 문서와 초기 구조 기준선입니다. 실데이터 v2 호환성·통합 QA·공개 승인과 배포는 별개입니다.
+
+공개 저장소의 기술 내용은 개발 및 검수의 결과에 따라 갱신됩니다.
 
 ## Future Development
 
