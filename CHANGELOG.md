@@ -16,6 +16,35 @@
 
 ### Changed
 
+- 2026-12-23 KST: PR #6 독립 리뷰 요청에 따른 README 상태 문구 정정.
+  - Task ID: DEV-01-PR06-REVIEW-CORRECTION-R1.
+  - Author: 김형석(DOMI); 로컬 문서 편집: CODEX.
+  - Date / KST: 2026-12-23.
+  - Branch: docs/repository-status-refresh.
+  - Purpose: Feature Branch 등록 완료와 develop/main 통합 대기를 구분하고 등록 대기 문구를 실제 GitHub 상태에 맞게 정정.
+  - Actual changed files: README.md, CHANGELOG.md.
+  - Changes: Backend 8개 및 Frontend 5개 Feature Branch Commit/Push COMPLETE, PR #8/#9 CREATED / APPROVED를 반영. PR #6은 REVIEW CORRECTION 및 수정본 재검수 대기. develop Merge, Integration QA, main Release는 PENDING.
+  - Validation: GitHub 리뷰 원문에서 heumpc0922의 APPROVED 대상 SHA를 확인: PR #8 440a1bd5d75b1cf2cb0b5d0c88aa06ab1e6f9126, PR #9 01f5bb1668a747339733748cc55ddea0424ecbae. PR #6의 기존 Head 0234f125bee17559e3d96a3df499227d11cc70e4에 대한 CHANGES_REQUESTED 확인. README 15개 섹션·Mermaid 3개·기술 설명·실행 명령·역사적 QA 및 FAIL 기록과 기존 hard-break를 보존. 신규 기술 시험은 NOT TESTED; VS Code 직접 UI 확인은 NOT VERIFIED.
+  - Known Limitations: Internal Presentation Edition APPROVED 유지. Public Edition Runtime BLOCKED, Real Data Integration HOLD, Production Deployment HOLD. PR #8/#9 승인은 source registration 및 develop 통합 준비 범위이며 Merge 승인이나 통합 QA 완료를 뜻하지 않음. 이번 수정의 Commit/Push 및 PR 본문 갱신은 미실행.
+  - Human Approval: DOMI가 README.md와 Root CHANGELOG.md의 로컬 수정만 승인. Stage / Commit / Push / PR 직접 수정 / Merge는 이번 작업에서 실행하지 않음.
+  - AI Assistance: CODEX — 리뷰·Head 대조, 제한된 문구 수정 및 Diff·무결성 확인; CT — 지정 Reviewer, 수정본 검수 대기.
+
+- 2026-12-23 KST (DEV-01-GOV / DEV-01-README-INTEGRATION / DEV-08 / DEV-07 / DEV-12): 승인된 README v0.2 검토 원본의 15개 섹션과 Mermaid 도식을 유지하여 문서 Branch의 README에 통합하고, 최신 로컬 origin/develop CHANGELOG 이력과 기존 PR #6 R9B 이력을 비파괴적으로 조정.
+  - Task ID: DEV-01/02-FINAL-STAGE-READINESS-R1.
+  - Author: CODEX (문서 편집); Owner: DOMI; Reviewer: CT (검토 대기).
+  - Date / KST: 2026-12-23.
+  - Branch: docs/repository-status-refresh; 작업 HEAD 202000c1849383493f6bdd63ea3593c637d3e62d; 문서 기준 origin/develop 7265b9d2531cc1445e2fccb83d9e98a6cb3e260f.
+  - Changes: DEV-01-GOV PUBLIC 정책, Release Target MAIN 및 Production Deployment HOLD를 유지. DEV-08 최종 Backend 8개(__init__, data_loader, main, requirements-dev, requirements, schema_v2, schema_validator, test_health)와 DEV-07 최종 Frontend 5개(handoff, snapshot, synthetic-v2, data-loader, world-model)의 등록 범위를 README에 명시. B01/B02/B04/B11/B12/B13/B14 및 HTML·fixture·media·QA 원본은 등록 대상에서 제외하고 보존. 파일 등록 완료를 주장하지 않음.
+  - Changes: ALIGN-01 freeze와 RESET FIX1 공식 종결, Internal Presentation Edition APPROVED, Public Edition BLOCKED를 반영. build.py 단독 실행은 이전 Reset 동작이며 FIX1에는 후속 patch.py 적용이 필요함을 구분. README 09-D의 공개 Health 테스트를 내부 Backend 데이터 테스트 및 역사적 결과와 분리. 각 소스 Commit에는 해당 Branch Root CHANGELOG가 별도로 필요함을 명시.
+  - Validation: Backend 8개와 Frontend 5개의 실제 SHA-256이 승인된 역사적 SHA와 13/13 일치. 원본 README SHA-256 d53662a503fc6198d44587799684837229a93127968ef6daa37f660ffd633977 확인; 15개 섹션·Mermaid 원문 및 README 상대 링크 존재 확인. 문서 Branch에 없는 QA 문서는 확인된 develop Commit 링크로 연결.
+  - Validation: DEV-12 기존 RESET FIX1 독립 QA 54/54 PASS, FAIL 0을 인용. 수정 전 ALIGN-01 R4 44 PASS / 4 FAIL 기록과 FE 자체 8/8 기록을 별도로 보존. 이번 작업은 문서·해시·Diff 확인이며 앱·pytest·브라우저·재빌드·설치·서버 실행은 NOT TESTED.
+  - Limitations: R6 전체 PARTIAL, Public Edition BLOCKED, 실데이터·미디어 공개 및 Production Deployment HOLD. Backend 공개 8개에는 Snapshot 생성기와 B13/B14 내부 테스트가 없으며 전체 데이터 테스트를 실행할 수 없음. 신규 Commit·Push·PR 변경·Merge·배포 없음.
+  - Human Approval: DOMI의 BLOCKER RESOLUTION에 따라 기존 docs-status Worktree의 Root README.md·CHANGELOG.md 로컬 수정만 승인. Stage / Commit / Push / PR Modification / Merge는 NOT AUTHORIZED. RESET 공식 종결과 내부 시연 승인 상태는 제공된 명세에 근거하며 새 QA 승인으로 확대하지 않음.
+  - AI Assistance: CODEX — 승인 원본 통합, 의존성 범위 문구 정정, 해시·문서 Diff 확인; CT — 지정 Reviewer, 이번 변경 검토 완료를 주장하지 않음.
+
+
+- 2026-12-21 (DEV-01-README-REFRESH-R9B): README의 로컬 합성 FE/BE 검증 보고, 원격 기준선 및 통합 상태, v2 후보·계약 변경안·실데이터 제공/공개 보류, 팀 공동 콘텐츠 역할과 수동 리뷰 정책을 최신 인계 기준으로 갱신. 기존 기술 방향과 Mermaid 도식 및 저장소 구조를 유지. 실제 앱·데이터·배포 변경 없음.
+
 - 2026-12-21 (DEV-01-README-REFRESH): README를 공개용 프로젝트 소개, 연구 질문, 팀 역할, Static-first Hybrid 설계, 실제 원격 폴더 구조, 데이터 흐름, 개발·검수 절차 및 현황으로 개편. 로컬 개발 상태와 원격 등록 상태를 구분.
 - 2026-12-14 (DEV-01 / DEV-02 / GH-23): AGENTS.md의 초기화 전용 Branch·Commit·로컬 작성 제한을 개별 작업 명세 확인 규칙으로 교체하여 후속 개발과의 충돌을 제거. 프로젝트 목적과 기존 코드·데이터·비밀정보 보호 규칙은 유지.
 - GH-23: README.md에 PR #1 develop 통합 SHA·병합 시각·이전 18개 파일 검증 기록과 전체 환경 PARTIAL 상태를 반영. DOMI 제공 승인·권한 정보와 독립 미검증 사항을 구분하여 구축 완료 범위의 오해를 방지.
