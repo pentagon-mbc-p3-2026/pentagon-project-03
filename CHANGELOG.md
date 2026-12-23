@@ -16,6 +16,19 @@
 
 ### Changed
 
+- 2026-12-23 KST: PR #6 독립 리뷰 요청에 따른 README 상태 문구 정정.
+  - Task ID: DEV-01-PR06-REVIEW-CORRECTION-R1.
+  - Author: 김형석(DOMI); 로컬 문서 편집: CODEX.
+  - Date / KST: 2026-12-23.
+  - Branch: docs/repository-status-refresh.
+  - Purpose: Feature Branch 등록 완료와 develop/main 통합 대기를 구분하고 등록 대기 문구를 실제 GitHub 상태에 맞게 정정.
+  - Actual changed files: README.md, CHANGELOG.md.
+  - Changes: Backend 8개 및 Frontend 5개 Feature Branch Commit/Push COMPLETE, PR #8/#9 CREATED / APPROVED를 반영. PR #6은 REVIEW CORRECTION 및 수정본 재검수 대기. develop Merge, Integration QA, main Release는 PENDING.
+  - Validation: GitHub 리뷰 원문에서 heumpc0922의 APPROVED 대상 SHA를 확인: PR #8 440a1bd5d75b1cf2cb0b5d0c88aa06ab1e6f9126, PR #9 01f5bb1668a747339733748cc55ddea0424ecbae. PR #6의 기존 Head 0234f125bee17559e3d96a3df499227d11cc70e4에 대한 CHANGES_REQUESTED 확인. README 15개 섹션·Mermaid 3개·기술 설명·실행 명령·역사적 QA 및 FAIL 기록과 기존 hard-break를 보존. 신규 기술 시험은 NOT TESTED; VS Code 직접 UI 확인은 NOT VERIFIED.
+  - Known Limitations: Internal Presentation Edition APPROVED 유지. Public Edition Runtime BLOCKED, Real Data Integration HOLD, Production Deployment HOLD. PR #8/#9 승인은 source registration 및 develop 통합 준비 범위이며 Merge 승인이나 통합 QA 완료를 뜻하지 않음. 이번 수정의 Commit/Push 및 PR 본문 갱신은 미실행.
+  - Human Approval: DOMI가 README.md와 Root CHANGELOG.md의 로컬 수정만 승인. Stage / Commit / Push / PR 직접 수정 / Merge는 이번 작업에서 실행하지 않음.
+  - AI Assistance: CODEX — 리뷰·Head 대조, 제한된 문구 수정 및 Diff·무결성 확인; CT — 지정 Reviewer, 수정본 검수 대기.
+
 - 2026-12-23 KST (DEV-01-GOV / DEV-01-README-INTEGRATION / DEV-08 / DEV-07 / DEV-12): 승인된 README v0.2 검토 원본의 15개 섹션과 Mermaid 도식을 유지하여 문서 Branch의 README에 통합하고, 최신 로컬 origin/develop CHANGELOG 이력과 기존 PR #6 R9B 이력을 비파괴적으로 조정.
   - Task ID: DEV-01/02-FINAL-STAGE-READINESS-R1.
   - Author: CODEX (문서 편집); Owner: DOMI; Reviewer: CT (검토 대기).

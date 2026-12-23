@@ -7,10 +7,10 @@
 
 | 프로젝트 기간 | 내부 시연판 | 공개 저장소 | 운영 배포 |
 | --- | --- | --- | --- |
-| 2026.12.14–12.29 (KST) · 72시간 | RESET FIX1 · 내부 발표용 APPROVED | PUBLIC · BE 8개 / FE 5개 범위 승인, 등록 대기 | HOLD |
+| 2026.12.14–12.29 (KST) · 72시간 | RESET FIX1 · 내부 발표용 APPROVED | PUBLIC · BE 8개 / FE 5개 Feature Branch Commit·Push COMPLETE · PR #8/#9 APPROVED · develop/main 통합 PENDING | HOLD |
 
 > **v0.2 REVIEW · 2026-12-23 KST**  
-> Internal Presentation Edition은 DOMI 승인 범위의 내부 발표용 APPROVED이며 RESET FIX1 기술 동결 상태입니다. 공개 GitHub 저장소의 코드 통합과 공개 실행판은 별개입니다. 이 문서는 검토본이며 최종 등록·배포 승인이나 실제 데이터 공개를 의미하지 않습니다.
+> Internal Presentation Edition은 DOMI 승인 범위의 내부 발표용 APPROVED이며 RESET FIX1 기술 동결 상태입니다. 공개 GitHub 저장소의 코드 통합과 공개 실행판은 별개입니다. 이 문서는 PR #6 리뷰 수정본이며, Feature Branch 등록 완료와 별개로 develop/main 통합·배포 승인이나 실제 데이터 공개를 의미하지 않습니다.
 
 ## 01. Project Overview — 프로젝트 소개
 
@@ -215,7 +215,7 @@ pentagon-project-03/
 
 주요 경로만 표시했습니다. 원격 조회에서 develop은 main보다 8개 Commit 앞서 있으며, 위 기준선에 Frontend/Backend 신규 통합 파일이 이미 병합된 것으로 표시하지 않습니다.
 
-### B. 공개 코드 통합 범위 — 최종 Allowlist 승인 / Git 등록 대기
+### B. 공개 코드 통합 범위 — Feature Branch 등록 완료 / develop·main 통합 대기
 
 | 구분 | 등록 검수 범위 | 실행 제한 |
 | --- | --- | --- |
@@ -224,7 +224,7 @@ pentagon-project-03/
 | Frontend | 최종 5개: v2 Adapter 및 공유 데이터 로더·모델 | 화면, 이미지, 데이터가 포함된 완전한 R6 앱 아님 |
 | RESET FIX1 | 공개 적격 수정 코드와 필요한 재현 절차 | 내부 HTML이나 패키지 전체 등록 금지 |
 
-최종 승인 등록 범위는 아래 Backend 8개와 Frontend 5개입니다. 파일은 기존 로컬 Worktree에 있으며 Stage·Commit·Push 및 develop/main 통합은 아직 수행하지 않았습니다. 아래 목록은 현재 원격 파일 트리가 아닙니다.
+최종 승인 등록 범위는 아래 Backend 8개와 Frontend 5개입니다. Backend `feat/backend-foundation` (`440a1bd5d75b1cf2cb0b5d0c88aa06ab1e6f9126`) 및 Frontend `feat/web-foundation` (`01f5bb1668a747339733748cc55ddea0424ecbae`)의 Commit·Push는 COMPLETE입니다. [PR #8](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/8)과 [PR #9](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/9)는 CREATED / APPROVED이며, 아래 목록은 해당 원격 Feature Branch의 등록 범위입니다. develop Merge, Integration QA 및 main Release는 PENDING이며 develop/main 파일 트리의 통합 완료를 뜻하지 않습니다.
 
 | Backend 최종 8개 | 역할 |
 | --- | --- |
@@ -289,7 +289,7 @@ python run.py
 
 ### C. Backend Health Foundation (조건부)
 
-기존 검증 환경은 Python 3.12.10 및 Windows 가상환경입니다. 공개 GitHub에서 실행하려면 `backend/__init__.py`, `backend/main.py`, `backend/requirements.txt` 등 Health 최소 구성의 승인·등록 및 설치 재현 확인이 선행되어야 합니다. 이 절차를 현재 원격 Clone의 실행 보장으로 읽지 마십시오.
+기존 검증 환경은 Python 3.12.10 및 Windows 가상환경입니다. 공개 GitHub에서 실행하려면 `backend/__init__.py`, `backend/main.py`, `backend/requirements.txt` 등 Health 최소 구성은 Backend Feature Branch에 등록됐으나, 아래 통합본 실행 안내에는 develop 통합 및 승인된 환경의 설치 재현 확인이 선행되어야 합니다. 이 절차를 현재 원격 Clone의 실행 보장으로 읽지 마십시오.
 
 승인된 파일이 실제로 확보된 신규 Windows 환경에서의 설치 방법:
 
@@ -314,7 +314,7 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 
 ### D. 시험 재현 — 공개 Health 범위와 내부 검증 분리
 
-**공개 등록 범위의 Health 테스트:** 최종 Backend 8개에는 tests/test_health.py와 두 requirements 파일이 포함됩니다. 실제 등록된 파일과 승인된 설치 환경을 확보한 후에만 다음 절차를 사용합니다. 현재 원격 Clone의 실행 보장을 뜻하지 않습니다.
+**공개 등록 범위의 Health 테스트:** 최종 Backend 8개에는 tests/test_health.py와 두 requirements 파일이 포함됩니다. develop 통합 후 실제 등록된 파일과 승인된 설치 환경을 확보한 후에만 다음 절차를 사용합니다. 현재 원격 Clone의 실행 보장을 뜻하지 않습니다.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
@@ -385,7 +385,7 @@ flowchart LR
 - 개발 기준은 develop, 안정 기준선은 main, 작업은 승인된 feat/·fix/·docs/·test/ 등 업무별 브랜치에서 수행합니다.
 - 정확한 허용 경로와 해시를 Stage 전에 확인하고 Commit·Push·PR·Merge는 해당 단계의 승인 및 작성자 외 1명 이상 리뷰 절차를 따릅니다.
 - main/develop 직접 Push, Force Push, 무단 Merge, 무단 배포는 금지합니다. 실제 보호 설정이나 CI 적용 여부는 별도 확인하며 팀 운영 규정만으로 강제 기능이 설정된 것으로 간주하지 않습니다.
-- Commit 메시지와 CHANGELOG에 변경 범위 및 실제 시험 결과를 기록합니다. 신규 Commit/PR/Merge 식별자는 등록·승인 증거를 받은 뒤 갱신합니다. 현재 신규 Frontend/Backend 통합의 완료를 선언하지 않습니다.
+- Commit 메시지와 CHANGELOG에 변경 범위 및 실제 시험 결과를 기록합니다. Backend/Frontend Feature Branch Commit·Push 및 PR #8/#9 생성·독립 리뷰 승인은 확인됐습니다. PR #6은 REVIEW CORRECTION 및 수정본 재검수 대기이며, develop Merge·Integration QA·main Release는 PENDING입니다.
 
 PR #6의 2026-12-21 R9B 기록은 당시 상태로 보존합니다. 당시 payload v1 기준과 v2 계약 검토 대기, Backend 107 PASS 및 Frontend 비브라우저 33 PASS·브라우저 14 PASS 보고는 이후 v0.4 계약 및 합성 v2 검증 기록과 시점을 구분합니다. 공동 콘텐츠 제작 역할, 내부 자료의 제한된 접근, 단계별 수동 승인·교차 리뷰 원칙을 유지합니다. 당시 저장소 보호 규칙·Ruleset 미설정 및 자동 CI 실행 기록 미확인 보고는 역사적 관찰이며, 이번 문서 작업에서 설정을 재조회하거나 변경하지 않았습니다.
 
@@ -416,7 +416,10 @@ Steam 관련 수집·관측 자료의 출처, 수집일, 관측 조건, 기준 �
 | R6 전체 기능·실기기·최종 콘텐츠 | PARTIAL / 일부 NOT TESTED |
 | G4 실데이터 연동 | HOLD |
 | Power BI 실데이터 / 최신 콘텐츠 인수 | HOLD / 검증 대기 |
-| GitHub Public 저장소 | PUBLIC / Backend 8개·Frontend 5개 범위 승인 / Stage·Commit·Push·통합 미실행 |
+| GitHub Public 저장소 | PUBLIC / Backend 8개·Frontend 5개 Feature Branch Commit / Push COMPLETE |
+| Backend PR #8 / Frontend PR #9 | CREATED / APPROVED (각 승인 Head 기준) |
+| Documentation PR #6 | REVIEW CORRECTION / 수정본 재검수 대기 |
+| develop Merge / Integration QA / main Release | PENDING / PENDING / PENDING |
 | Public Edition 실행판 | BLOCKED |
 | Production Deployment | HOLD |
 
@@ -430,7 +433,7 @@ Steam 관련 수집·관측 자료의 출처, 수집일, 관측 조건, 기준 �
 
 | 날짜 (KST) | 계획과 현재 범위 |
 | --- | --- |
-| 12/23 | 내부 기술 동결, 예비발표 시연 준비, 공개 코드 검수 및 통합 준비 |
+| 12/23 | 내부 기술 동결·예비발표 시연 준비; BE/FE Feature Branch Commit·Push 및 PR #8/#9 승인 완료, PR #6 리뷰 수정·재검수 대기, develop 통합·Integration QA·main Release PENDING |
 | 12/24 | 예비발표 예정; 공식 발표 구성 및 시간 확인 |
 | 12/25–28 | 승인 범위 내 산출물·콘텐츠·최종 사용자 검증, 제출·배포 준비 |
 | 12/29 | 최종발표 예정 |
