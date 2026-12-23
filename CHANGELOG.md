@@ -16,6 +16,18 @@
 
 ### Changed
 
+- Task ID: DEV-INTEG-DOC-01.
+  - Author: 김형석(DOMI); Executor: CODEX.
+  - Date / KST: 2026-12-23.
+  - Branch: docs/develop-integration-status.
+  - Purpose: PR #6·#8·#9 병합 후 승인 develop의 실제 파일 구조·통합 상태와 집중 QA 범위를 문서에 반영.
+  - Actual Changed Files: README.md, CHANGELOG.md.
+  - Changes: 승인된 독립 Clone과 로컬 문서 Branch를 develop e4e52a993658e4691bf62f20816ca367f06ba2f5 / Tree 2535e2d935d80bab5db9b98a17a50d50a207a4bb에서 생성. README 상태표·구조도·Workflow·현재 상태·일정을 정정하고 Backend 8개·Frontend 5개·Health 시험 경로, 추적 파일 39개 및 main 대비 18개 Commit 차이를 명시. 현재 존재하는 DATA/QA 문서 4개의 상대 링크를 사용. RESET FIX1 HTML·Fixture·미디어·재현 도구 전체 공개를 의미하지 않도록 Allowlist 경계 유지.
+  - Validation: 실행 직전 원격 develop/main SHA 및 지정 경로·Branch 미존재, Clone 기준 Commit·Tree, PR #6/#8/#9 MERGED 및 파일 목록 확인. DOMI / BASECAMP 전달 DEV-12 Scoped Technical Integration QA PASS, Approved Source Integrity 13/13, Backend Health 4/4 PASS, Frontend Module Smoke 7/7 PASS, 검증 범위 내 신규 P0 미발견을 별도 인용하며 역사적 QA와 합산하지 않음. 이번 작업은 문서 Diff·SHA·보존 확인이며 기술 QA 재실행 없음.
+  - Known Limitations: Overall Integration Readiness 및 R6 Overall QA PARTIAL. 신규 환경 설치·실제 브라우저 통합 실행·실데이터 검증 완료를 주장하지 않음. DEV-INTEG-DOC-01 로컬 수정 완료, 집중 재검수 대기. main Release PENDING; Public Edition Runtime BLOCKED; Internal Presentation Edition APPROVED / FREEZE; Real Data Integration 및 Production Deployment HOLD.
+  - Human Approval: DOMI / BASECAMP #08 승인 범위는 독립 Clone·로컬 Branch 생성 및 README.md·CHANGELOG.md 수정과 검증까지. Stage / Commit / Push / PR 생성·변경 / Merge / Deployment는 미승인·미실행.
+  - AI Assistance: CODEX — 승인 기준 확인, 제한된 문서 편집 및 Diff·무결성 확인. 집중 재검수 완료나 새 QA 승인을 주장하지 않음.
+
 - 2026-12-23 KST: PR #6 독립 리뷰 요청에 따른 README 상태 문구 정정.
   - Task ID: DEV-01-PR06-REVIEW-CORRECTION-R1.
   - Author: 김형석(DOMI); 로컬 문서 편집: CODEX.
