@@ -78,3 +78,36 @@
 - SECURITY.md와 공통 운영 문서에 공개 인증서 예외의 내용·공개 권한 검토 및 DOMI 승인, 기존 추적 비밀과 모든 유출을 막을 수 없는 ignore 한계를 명시. 이전 QA의 경로 밖 확장자 제한 기록은 당시 상태의 이력으로 보존.
 
 - SECURITY.md에 인증서·개인키의 전용 경로 보관, 경로 밖 확장자 자동 제외의 한계, 원본 이용권·공개 가능 여부 확인 및 패턴 검사와 전문 보안 감사의 차이를 명시. .gitignore와 .env.example은 변경하지 않음.
+
+### Changed
+
+<!-- BEGIN DEV-01-02-FINAL-STAGE-READINESS-R2-BE -->
+- Task ID: DEV-01/02-FINAL-STAGE-READINESS-R2 / DEV-08.
+  - Author: CODEX (변경 기록 편집); Owner: DOMI; Backend Owner: 06_BACKEND_02.
+  - Date / KST: 2026-12-23.
+  - Branch: feat/backend-foundation.
+  - Purpose: 최종 승인 Backend 소스 8개 등록 범위와 공개 Health 실행·시험 경계를 문서화하고 내부 데이터 검증 기록과 구분.
+  - Actual changed files: 이번 R2에서 수정한 파일은 Root CHANGELOG.md뿐이다. 아래 소스는 기존 미추적 구현이며 이번에 수정하거나 Stage·Commit·Push하지 않았다.
+  - Changes — 등록 예정 8개: backend/__init__.py, backend/data_loader.py, backend/main.py, backend/requirements-dev.txt, backend/requirements.txt, backend/schema_v2.py, backend/schema_validator.py, tests/test_health.py.
+  - Changes — 제외·보존: B01 backend/DEV08_03_CHANGELOG.md, B02 backend/DEV08_04_R1_CHANGELOG.md, B04 backend/analytics_inspection.py, B11 backend/snapshot.py, B12 backend/synthetic_v2.py, B13 tests/test_data_serving.py, B14 tests/test_data_serving_v2.py. 실제 데이터·생성 Snapshot·Fixture·내부 QA 출력도 이번 공개 등록 범위에 포함하지 않는다.
+  - Changes — 실행 범위: Health 실행은 __init__.py·main.py·requirements.txt와 설치된 의존성, Health 시험은 test_health.py·requirements-dev.txt와 pytest/httpx 환경이 필요하다. data_loader.py·schema_validator.py·schema_v2.py는 검증 소스이며 완전한 데이터 제공 API 또는 Snapshot 생성기가 아니다. B13/B14는 제외된 B04/B11/B12 등에 의존하므로 공개 8개 묶음의 테스트로 안내하지 않는다.
+  - Validation: 수용된 FINAL-STAGE-READINESS-R1의 Backend 8/8 SHA MATCH를 참조한다. 기존 218 PASS는 당시 내부 합성 v1/v2 Backend 전체 시험, 29/29 PASS는 별도 후속 합성 계약 호환·오류 경로, Web Adapter 7/7 PASS는 Node 모의 전송 기반 Frontend adapter 범위다. 서로 합산하거나 공개 8개 묶음의 실행 결과로 표시하지 않는다. 이번 코드 분석·설치·서버·시험 재실행 없음.
+  - Known Limitations: 등록 예정 상태이며 실제 원격 등록·통합 완료가 아니다. Public Edition BLOCKED, Production Deployment HOLD. 내부 전체 데이터 시험·R6 앱 실행·실데이터 공개는 이번 승인 범위 밖이다. 기존 CHANGELOG의 다른 미커밋 항목은 보존하고 이번 Stage 대상에서는 제외한다.
+  - Human Approval: DOMI의 FINAL STAGE READINESS R2에 따른 이 Worktree Root CHANGELOG.md 제한 편집만 승인. Stage / Commit / Push / PR Modification / Merge는 NOT AUTHORIZED.
+  - AI Assistance: CODEX — 승인 범위 변경 기록 작성 및 Diff·무결성 확인; CT — 지정 Reviewer, 이번 변경 검토 완료를 주장하지 않음.
+<!-- END DEV-01-02-FINAL-STAGE-READINESS-R2-BE -->
+
+### Changed
+
+<!-- BEGIN DEV-01-02-PR08-BASE-SYNC-R1 -->
+- Task: DEV-01/02 - PR #8 BASE SYNCHRONIZATION EXECUTION R1.
+  - Author: CODEX (local execution); Owner: DOMI; Review: CT (pending).
+  - Date: 2026-12-23 KST.
+  - Purpose: Prepare Backend base synchronization while preserving the original five worktrees and uncommitted work.
+  - Changes: In an independent clone, merge develop f14a00ea0ef3a14c7cc281e6a162a26a0aee76d2 into Backend 440a1bd5d75b1cf2cb0b5d0c88aa06ab1e6f9126 with --no-ff --no-commit. Import existing develop documentation and DATA/QA files; add this synchronization record only.
+  - Verification: Pre-record merge Index Tree exactly matches approved Simulation Tree 2e7e266aef4a941a8e06234a9e42d5fa20984706. Reuse prior conflict-free simulation and Backend 8/8 integrity evidence; no application tests rerun. Git diff --cached --check reports three inherited README Markdown hard-break whitespace findings (lines 5, 12, 443); preserve the approved README bytes.
+  - Impact: Preserve latest develop README, both CHANGELOG histories, approved Backend sources, and PR #9. Original Backend local HEAD remains unchanged.
+  - Human Approval: DOMI authorized isolated clone, local uncommitted merge, this CHANGELOG edit and its staging, plus VS Code Changes / Git Diff / final Index verification. Commit, Push, PR modification and develop integration are not authorized.
+  - AI Assistance: CODEX; no human review completion claimed.
+  - Pending: Final Index and VS Code verification reported separately; future Commit/Push require approval and any changed PR #8 Head requires independent re-review. Public Edition BLOCKED; Production Deployment HOLD.
+<!-- END DEV-01-02-PR08-BASE-SYNC-R1 -->
