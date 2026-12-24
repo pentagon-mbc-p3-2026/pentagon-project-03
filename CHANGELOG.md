@@ -16,6 +16,32 @@
 
 ### Changed
 
+- Task ID: DEV-INTEG-DOC-01-R1.
+  - Owner / Human Approval: DOMI — 2026-12-23 최종 문서 정정 및 검증 승인. Stage / Commit / Push / Merge / Deployment는 이번 작업에서 금지.
+  - Executor / AI Assistance: CODEX — 승인 범위의 문서 정정 및 문서 Diff·보존·상태 검증 지원. 사람의 독립 리뷰나 Merge 승인을 대신하지 않음.
+  - Date / KST: 2026-12-23.
+  - Branch / Baseline HEAD: docs/develop-integration-status / 03f84f0623f8385e58fa625320c6b7bed3b18c81.
+  - Actual Changed Files: README.md, CHANGELOG.md.
+  - Purpose / Changes: README의 DEV-INTEG-DOC-01 미실행 문구를 기존 문서 Commit·Push 완료 및 PR #10 생성 상태로 정정하고 QA 표·Workflow·현재 상태·일정을 일치시킴. 기존 작업과 R1 로컬 정정의 실행 상태를 구분. CHANGELOG의 기존 기록은 삭제·덮어쓰기 없이 보존하고 최초 작성 시점 설명과 본 R1 이력을 추가.
+  - Evidence: 로컬 Branch·HEAD 일치 및 작업 전 깨끗한 Working Tree 확인. GitHub PR #10 조회에서 Head가 기준 HEAD와 일치하고 Base develop, OPEN, merged=false임을 확인. PR 본문의 DOMI Stage·Commit·Push 완료 기록 확인. git ls-remote는 연결 오류로 실패했으며 GitHub 연결 도구로 해당 PR Head·Base를 확인.
+  - Validation (2026-12-23 19:42 KST): git diff --name-only HEAD로 변경 파일 정확히 2개 확인(PASS); git diff --check PASS; 추가 블록을 제외한 CHANGELOG 전체를 HEAD 원문과 대조하여 기존 이력 보존 확인(PASS); README 상태 정보와 PR #10 실행 기록 대조(PASS); git diff --exit-code HEAD -- backend frontend tests로 승인 기술 소스 변경 0개 확인(PASS); git diff --cached --exit-code로 Stage 변경 없음 확인(PASS). 최종 파일 SHA-256은 Get-FileHash -Algorithm SHA256으로 산출하여 완료 보고에 기록. 추가 문구의 비밀정보·개인 경로·내부 링크 미포함 확인. 기술 QA 및 macOS 실행 검증은 재실행하지 않음(NOT TESTED).
+  - Known Limitations / Pending (2026-12-23 문서 작성·검증 당시의 역사적 기록): R1은 로컬 문서 정정이며 Stage·Commit·Push 및 PR 변경·Merge·Deployment 미실행. DOMI 검토 대기; PR #10 독립 문서 리뷰 및 별도 Merge 승인 대기. main Release PENDING, Overall Integration Readiness PARTIAL, Public Edition Runtime BLOCKED, Real Data Integration 및 Production Deployment HOLD 유지. Backend 8개·Frontend 5개 승인 소스는 변경 대상에서 제외. 이 실행·검토 대기 기록은 이후의 현재 상태를 뜻하지 않으며 실제 실행·승인 이력은 [PR #10](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/10)에서 확인.
+  - 문구 보완 (2026-12-24 KST, 동일 R1 범위): DOMI 전달 CT 독립 검수 결과는 기존 파일 해시·Diff·변경 범위·이력 보존 PASS. 향후 실행 상태 불일치를 방지하도록 README의 R1 Stage·Commit·Push 미실행 및 DOMI 검토 대기 문구를 문서 정정 내용과 PR #10 실행·승인 이력 참조 안내로 변경. 위 실행 대기 기록의 역사적 시점을 명시. CODEX가 문구 보완과 문서 검증을 지원하며 신규 Task·Commit 생성 없이 처리.
+
+> 이력 시점 안내: 아래 DEV-INTEG-DOC-01의 로컬 수정 완료·집중 재검수 대기 및 Stage / Commit / Push / PR 생성 미승인·미실행 문구는 최초 문서 작성 당시의 기록이다. 이후 기존 문서 Commit·Push 및 PR #10 생성은 완료됐으며 현재 상태는 위 DEV-INTEG-DOC-01-R1 기록으로 보완한다. 아래 원문은 당시 승인 범위와 실행 이력 보존을 위해 유지한다.
+
+- Task ID: DEV-INTEG-DOC-01.
+  - Author: 김형석(DOMI); Executor: CODEX.
+  - Date / KST: 2026-12-23.
+  - Branch: docs/develop-integration-status.
+  - Purpose: PR #6·#8·#9 병합 후 승인 develop의 실제 파일 구조·통합 상태와 집중 QA 범위를 문서에 반영.
+  - Actual Changed Files: README.md, CHANGELOG.md.
+  - Changes: 승인된 독립 Clone과 로컬 문서 Branch를 develop e4e52a993658e4691bf62f20816ca367f06ba2f5 / Tree 2535e2d935d80bab5db9b98a17a50d50a207a4bb에서 생성. README 상태표·구조도·Workflow·현재 상태·일정을 정정하고 Backend 8개·Frontend 5개·Health 시험 경로, 추적 파일 39개 및 main 대비 18개 Commit 차이를 명시. 현재 존재하는 DATA/QA 문서 4개의 상대 링크를 사용. RESET FIX1 HTML·Fixture·미디어·재현 도구 전체 공개를 의미하지 않도록 Allowlist 경계 유지.
+  - Validation: 실행 직전 원격 develop/main SHA 및 지정 경로·Branch 미존재, Clone 기준 Commit·Tree, PR #6/#8/#9 MERGED 및 파일 목록 확인. DOMI / BASECAMP 전달 DEV-12 Scoped Technical Integration QA PASS, Approved Source Integrity 13/13, Backend Health 4/4 PASS, Frontend Module Smoke 7/7 PASS, 검증 범위 내 신규 P0 미발견을 별도 인용하며 역사적 QA와 합산하지 않음. 이번 작업은 문서 Diff·SHA·보존 확인이며 기술 QA 재실행 없음.
+  - Known Limitations: Overall Integration Readiness 및 R6 Overall QA PARTIAL. 신규 환경 설치·실제 브라우저 통합 실행·실데이터 검증 완료를 주장하지 않음. DEV-INTEG-DOC-01 로컬 수정 완료, 집중 재검수 대기. main Release PENDING; Public Edition Runtime BLOCKED; Internal Presentation Edition APPROVED / FREEZE; Real Data Integration 및 Production Deployment HOLD.
+  - Human Approval: DOMI / BASECAMP #08 승인 범위는 독립 Clone·로컬 Branch 생성 및 README.md·CHANGELOG.md 수정과 검증까지. Stage / Commit / Push / PR 생성·변경 / Merge / Deployment는 미승인·미실행.
+  - AI Assistance: CODEX — 승인 기준 확인, 제한된 문서 편집 및 Diff·무결성 확인. 집중 재검수 완료나 새 QA 승인을 주장하지 않음.
+
 - 2026-12-23 KST: PR #6 독립 리뷰 요청에 따른 README 상태 문구 정정.
   - Task ID: DEV-01-PR06-REVIEW-CORRECTION-R1.
   - Author: 김형석(DOMI); 로컬 문서 편집: CODEX.
