@@ -16,6 +16,18 @@
 
 ### Changed
 
+- Task ID: DEV-01/02-POST-RELEASE-DOC-01.
+  - Author: 김형석.
+  - Date / KST: 2026-12-24.
+  - Branch: docs/post-main-release-v02.
+  - Changed Files: README.md, CHANGELOG.md.
+  - Purpose: PR #10·#11 병합 이후 main 소스 통합 상태와 공개 개발 기반의 실행 한계를 정확히 안내.
+  - Changes: 최신 origin/develop 기준의 새 격리 Clone과 지정 로컬 Branch에서 문서 두 개만 정정. Main Source Integration COMPLETE, main 2c770020b42f07c603e9ed98f7c6340e183c7262, develop 022e7ceff841f6c1b6217a960cde8b40022673d3, 공통 Tree 258c4f96416f1f5ddd41205bc41bfb42e2a7e7d0, 승인 기술 소스 13/13 및 등록 파일 39개를 기록. 기본 Clone의 개발 기반과 별도 내부 실행판을 구분. 기존 날짜별 이력은 보존하고 12/24 마일스톤을 추가. 신규 공식 이름은 김형석(필요 시 Hyung-suk Kim)으로 표기하며 과거 DOMI 작성자·승인 이력은 대체하지 않음.
+  - Verification: 실행 직전 원격 main/develop SHA와 Clone 기준 및 공통 Tree 일치 확인. GitHub PR #10/#11 merged=true 확인. 변경 범위·Diff·파일 SHA-256 및 기존 기록·기술 소스 보존을 문서 검증 대상으로 확인. 기술 QA는 반복하지 않음; 기존 Scoped Technical QA PASS 및 승인 소스 13/13 증거를 유지.
+  - Limitations: Overall Integration Readiness PARTIAL, R6 Overall QA PARTIAL, Public Edition Runtime BLOCKED, Real Data Integration HOLD, Production Deployment HOLD. main 소스 통합은 완전한 내부 실행판 공개나 신규 환경·실제 브라우저·실데이터 검증 완료를 의미하지 않음.
+  - Human Approval: 김형석이 새 격리 Clone·로컬 문서 Branch 생성 및 README.md·CHANGELOG.md 수정·검증을 승인. 이 항목은 문서 준비 시점의 기록이며 Stage / Commit / Push / PR 생성 / Merge / Deployment는 실행하지 않음. 후속 실행·승인 이력은 해당 작업 PR이 생성된 뒤 그 PR에서 확인.
+  - AI Assistance: CODEX — 기준 확인, 문서 편집 및 Diff·무결성 검증 지원; CT — 보고 및 별도 실행 승인 검토 대상. 사람 검토 완료를 대신 주장하지 않음.
+
 - Task ID: DEV-INTEG-DOC-01-R1.
   - Owner / Human Approval: DOMI — 2026-12-23 최종 문서 정정 및 검증 승인. Stage / Commit / Push / Merge / Deployment는 이번 작업에서 금지.
   - Executor / AI Assistance: CODEX — 승인 범위의 문서 정정 및 문서 Diff·보존·상태 검증 지원. 사람의 독립 리뷰나 Merge 승인을 대신하지 않음.
