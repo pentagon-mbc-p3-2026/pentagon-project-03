@@ -369,7 +369,9 @@ Health 실행에는 backend/__init__.py, backend/main.py, backend/requirements.t
 | Frontend Module Smoke Test | 7/7 PASS | 모듈 Smoke 범위; 실제 브라우저 통합 실행 아님 |
 | 신규 P0 결함 | 검증 범위 내 발견되지 않음 | 전수 무결함 보장 아님 |
 | Overall Integration Readiness | PARTIAL | 신규 환경 설치·실제 브라우저 통합 실행·실데이터 검증 완료 아님 |
-| DEV-INTEG-DOC-01 | 수정 완료 / 집중 재검수 대기 | 로컬 README·CHANGELOG 수정; Commit·Push 미실행 |
+| DEV-INTEG-DOC-01 | 기존 문서 Commit·Push COMPLETE / PR #10 CREATED | 문서 Commit `03f84f0623f8385e58fa625320c6b7bed3b18c81`; 독립 문서 리뷰 및 별도 Merge 승인 대기 |
+
+[PR #10](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/10)은 `docs/develop-integration-status` → `develop` 문서 PR이며 OPEN / 미병합 상태입니다. 기존 DEV-INTEG-DOC-01의 Commit·Push는 완료됐습니다. DEV-INTEG-DOC-01-R1에서는 기존 문서의 실행 상태 문구를 정정하고 이력 시점을 명확히 했습니다. R1의 실제 실행·승인 이력은 PR #10에서 확인합니다. 이 문서 정정이 독립 문서 리뷰·Merge 완료를 의미하지 않으며 main Release는 PENDING입니다.
 
 이 결과는 위 역사적 Backend·Web Adapter·RESET FIX1 QA와 합산하지 않습니다. R6 Overall QA는 PARTIAL, Public Edition Runtime은 BLOCKED이며 Real Data Integration 및 Production Deployment는 HOLD입니다.
 
@@ -416,7 +418,7 @@ flowchart LR
 - 개발 기준은 develop, 안정 기준선은 main, 작업은 승인된 feat/·fix/·docs/·test/ 등 업무별 브랜치에서 수행합니다.
 - 정확한 허용 경로와 해시를 Stage 전에 확인하고 Commit·Push·PR·Merge는 해당 단계의 승인 및 작성자 외 1명 이상 리뷰 절차를 따릅니다.
 - main/develop 직접 Push, Force Push, 무단 Merge, 무단 배포는 금지합니다. 실제 보호 설정이나 CI 적용 여부는 별도 확인하며 팀 운영 규정만으로 강제 기능이 설정된 것으로 간주하지 않습니다.
-- Commit 메시지와 CHANGELOG에 변경 범위 및 실제 시험 결과를 기록합니다. Backend/Frontend Feature Branch 등록과 PR #6·#8·#9의 독립 리뷰·병합 이력을 구분해 보존합니다. 세 PR의 develop Merge는 COMPLETE입니다. DEV-12 Scoped Technical Integration QA PASS, Overall Integration Readiness PARTIAL, main Release PENDING이며 DEV-INTEG-DOC-01 문서 수정은 집중 재검수 대기입니다.
+- Commit 메시지와 CHANGELOG에 변경 범위 및 실제 시험 결과를 기록합니다. Backend/Frontend Feature Branch 등록과 PR #6·#8·#9의 독립 리뷰·병합 이력을 구분해 보존합니다. 세 PR의 develop Merge는 COMPLETE입니다. DEV-12 Scoped Technical Integration QA PASS, Overall Integration Readiness PARTIAL, main Release PENDING이며 DEV-INTEG-DOC-01의 기존 문서 Commit·Push 및 PR #10 생성은 완료됐습니다. PR #10의 독립 문서 리뷰 및 별도 Merge 승인은 대기 상태입니다.
 
 PR #6의 2026-12-21 R9B 기록은 당시 상태로 보존합니다. 당시 payload v1 기준과 v2 계약 검토 대기, Backend 107 PASS 및 Frontend 비브라우저 33 PASS·브라우저 14 PASS 보고는 이후 v0.4 계약 및 합성 v2 검증 기록과 시점을 구분합니다. 공동 콘텐츠 제작 역할, 내부 자료의 제한된 접근, 단계별 수동 승인·교차 리뷰 원칙을 유지합니다. 당시 저장소 보호 규칙·Ruleset 미설정 및 자동 CI 실행 기록 미확인 보고는 역사적 관찰이며, 이번 문서 작업에서 설정을 재조회하거나 변경하지 않았습니다.
 
@@ -450,7 +452,8 @@ Steam 관련 수집·관측 자료의 출처, 수집일, 관측 조건, 기준 �
 | GitHub Public 저장소 | PUBLIC / Backend 8개·Frontend 5개 Feature Branch Commit / Push COMPLETE |
 | Backend PR #8 / Frontend PR #9 | MERGED / 독립 리뷰·승인 이력 보존 |
 | Documentation PR #6 | MERGED |
-| DEV-INTEG-DOC-01 | 수정 완료 / 집중 재검수 대기 |
+| DEV-INTEG-DOC-01 / PR #10 | 기존 문서 Commit·Push COMPLETE / PR CREATED · OPEN / 독립 문서 리뷰 및 별도 Merge 승인 대기 |
+| DEV-INTEG-DOC-01-R1 | 실행 상태 문구 및 이력 시점 정정 / 실제 실행·승인 이력은 [PR #10](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03/pull/10) 참조 |
 | develop Merge / main Release | COMPLETE / PENDING |
 | DEV-12 Scoped Technical Integration QA | PASS / 소스 무결성 13/13 · Health 4/4 · FE Module Smoke 7/7 |
 | Overall Integration Readiness | PARTIAL |
@@ -467,7 +470,7 @@ Steam 관련 수집·관측 자료의 출처, 수집일, 관측 조건, 기준 �
 
 | 날짜 (KST) | 계획과 현재 범위 |
 | --- | --- |
-| 12/23 | 내부 기술 동결·예비발표 시연 준비; PR #6/#8/#9 MERGED 및 develop 통합 완료; DEV-12 Scoped QA PASS / Overall PARTIAL; DEV-INTEG-DOC-01 수정 완료·집중 재검수 대기; main Release PENDING |
+| 12/23 | 내부 기술 동결·예비발표 시연 준비; PR #6/#8/#9 MERGED 및 develop 통합 완료; DEV-12 Scoped QA PASS / Overall PARTIAL; DEV-INTEG-DOC-01 기존 Commit·Push 및 PR #10 생성 완료·독립 문서 리뷰와 별도 Merge 승인 대기; R1 문서 정정·실제 실행 및 승인 이력은 PR #10 참조; main Release PENDING |
 | 12/24 | 예비발표 예정; 공식 발표 구성 및 시간 확인 |
 | 12/25–28 | 승인 범위 내 산출물·콘텐츠·최종 사용자 검증, 제출·배포 준비 |
 | 12/29 | 최종발표 예정 |
