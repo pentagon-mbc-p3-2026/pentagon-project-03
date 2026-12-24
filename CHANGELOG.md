@@ -6,6 +6,18 @@
 
 ### Added
 
+- Task ID: DEV-01/02-README-SHOWCASE-01.
+  - Author: 김형석 / CT.
+  - Date / KST: 2026-12-24.
+  - Branch: docs/readme-showcase-v02.
+  - Purpose: 내부 시연 화면을 소개하는 README Showcase 변경안 준비 및 사용자 검토에 따른 04. User Experience 내부 배치와 팀원 이름 반영.
+  - Changed Files: 준비 패키지의 README.md, CHANGELOG.md 및 원본 동일 복사 9개 (docs/assets/screenshots/01-matrix-intro.webp, docs/assets/screenshots/02-main-city.webp, docs/assets/screenshots/03-citizen-voices.webp, docs/assets/screenshots/04-data-world.webp, docs/assets/screenshots/05-choice-world.webp, docs/assets/screenshots/06-news-studio.webp, docs/assets/screenshots/07-news-cinema.webp, docs/assets/screenshots/08-journal-archive.webp, docs/assets/screenshots/09-data-lab.webp). 별도 Worktree에 적용 후 이미지 9개 SHA-256 및 README 참조 확인.
+  - Changes: MATRIX INTRO, MAIN CITY, 영상 썸네일, CITIZEN VOICES, 6개 WORLD 순서 및 짧은 기능 설명. 기존 기술 문서 및 CHANGELOG 역사적 기록 보존. 03. Team & Responsibilities 이름 열 추가(박찬흠, 김태윤, 김형석, 정세윤, 이진욱), 이름 공개 승인 안내 정정. 04. User Experience 안에 Showcase를 하위 섹션으로 이동하고 개별 화면을 한 단계 낮은 제목으로 구성. 영상 원본은 패키지 및 Git 등록에서 제외.
+  - Verification: main 기준 README/CHANGELOG Git blob SHA 일치, 지정 팀 구성 표·이름 공개 안내 외 기존 README 원문 복구 대조 일치, Showcase 04 하위 배치 및 10개 화면/영상 항목 확인, 이미지 9개 원본 바이트 일치, 기술 소스 작업 대상 아님. 영상 메타데이터와 9개 표본 프레임 확인(166.47초, 1920×1080, 60fps, 오디오 트랙 있음). 전체 영상·음원 공개 적격성 및 GitHub 실제 렌더링은 미확정.
+  - Impact / Limitations: 화면은 내부 시연/합성 검증 자료. 팀원 이름 및 화면 9개 공개 승인, CITIZEN VOICES 상단은 로컬 루프백 주소로 확인, 영상 링크 미활성. Public Edition Runtime BLOCKED, Real Data Integration HOLD, Production Deployment HOLD.
+  - Human Approval: 김형석의 Showcase 준비 승인 및 팀원 이름·배치 변경 요청 반영. 김형석이 수업용 공개 저장소의 README·CHANGELOG·화면 9개 및 Branch 생성부터 PR까지 승인. 민감정보·영상 원본·실데이터·Merge·배포 제외.
+  - AI Assistance: CT — 인계 자료 확인, 미리보기 및 문서 변경안 작성, Codex가 적용 및 무결성 검증 지원.
+
 - 2026-12-16 · V1.0 후보 수와 상세 표본의 혼동 및 구버전 JSON 재사용을 점검하기 위해 데이터 검증, 수치 검산, 임시 사본 호환성 검사와 단위 테스트를 추가했다. [검수 안내](docs/QA_GUIDE.md)
 
 - 2026-12-14 (Final Repository Hardening): .gitattributes를 생성하여 Windows/macOS 협업의 텍스트 줄바꿈과 바이너리 처리 기준을 Repository 단위로 명시.
