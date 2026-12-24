@@ -336,12 +336,14 @@ R6 재빌드는 기존 build.py로 frozen ALIGN 입력을 생성한 뒤 RESET FI
 
 ### 팀 공동 실행 방법 · Python 3.12
 
-저장소 루트에서 실행한다. 두 실행판은 표준 라이브러리만 사용하며 터미널에 표시된 127.0.0.1 주소(8080 또는 8081)에서 열린다. FastAPI와 DB는 별도 실행할 필요가 없다.
+**기본 실행판은 KINGDOM CHARTS 2와 CHOICE DIMENSIONS를 포함합니다.** Windows에서 루트의 `START.cmd`를 열거나 저장소 루트에서 `python run.py`를 실행합니다. ENTER → DATA WORLD에서 야간 왕국과 C01 촛불을 확인하세요. 종료는 Ctrl+C입니다.
 
-- **발표용 R6 RESET FIX1** — `python runtime/r6-reset-fix1/run.py` 또는 해당 폴더의 `START.cmd`를 실행한다. 터미널에서 Enter로 종료한다. SHA256SUMS로 동결본을 확인할 수 있다.
-- **모듈형 G3 개발판** — `python run.py` 또는 루트의 `START.cmd`를 실행한다. 자동 열기를 끄려면 `python run.py --no-browser`를 사용한다. 도시에서 DATA WORLD와 CHOICE WORLD로 이동한다. Ctrl+C로 종료한다.
+- CHOICE WORLD에서 선택 가능(물), 확정 제외(용암), 미확인(자수정 동굴) 섬을 누르면 분류 근거가 열립니다. Esc로 돌아갑니다. WebGL을 사용할 수 없으면 큐브와 한 줄 설명이 표시됩니다. [Three.js r160 라이선스](frontend/THREE-LICENSE.txt)
+- 기본 화면은 `frontend/kingdom-charts-2.html`입니다. Backend는 검토한 통합 HTML의 SHA-256도 검사합니다. 화면을 수정하면 인라인 CSP와 `backend/kingdom.py`의 PAGE_SHA256을 함께 검토하세요. 서버 시작 시 `backend/kingdom.py`가 내장 Manifest와 차트 데이터를 Backend의 합성 v2 생성 결과와 대조합니다. 화면은 검증된 내장 데이터를 사용합니다. FastAPI와 DB는 필요하지 않습니다.
+- 기존 모듈형 G3는 `python run.py --g3`로 실행합니다. G3 모듈 수정은 독립 HTML에 자동 반영되지 않습니다.
+- 기존 발표용 RESET FIX1은 `python runtime/r6-reset-fix1/run.py`로 실행하며 Enter로 종료합니다.
 
-G3는 합성 v2 응답을 메모리에서 생성한다. `frontend/fixtures`의 JSON은 기존 테스트용이다. R6는 이미지와 합성 예시를 내장한 독립 HTML이므로 G3 수정이 자동 반영되지 않는다. 합성 수치는 시장 분석 결과로 사용하지 않는다. 실데이터와 운영 배포는 보류한다.
+기본판과 G3는 터미널에 출력된 127.0.0.1 주소(8080 또는 8081)를 사용합니다. 두 포트가 모두 사용 중이면 이전 시연 서버 하나를 직접 종료하세요. 자동으로 브라우저를 열지 않으려면 `--no-browser`를 추가하세요. 합성 수치는 실제 시장 분석에 사용할 수 없습니다.
 
 팀원은 최신 develop에서 업무별 브랜치를 만들고 CHANGELOG에 변경 사항을 기록한다. develop 대상 PR과 동료 검수 후 main 통합은 별도 승인한다.
 
