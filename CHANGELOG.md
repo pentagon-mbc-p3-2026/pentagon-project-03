@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### DEV-01/02-FULL-SYNTHETIC-RUNTIME-INTEGRATION
+
+- 2026-12-24 KST · 김형석 · `feat/full-synthetic-runtime-v02` · AI 지원 CT / Codex
+- 목적과 변경 내용 — G3 화면과 합성 v2 생성기를 연결하고 로컬 전용 실행기 및 실행 안내를 추가했다. 응답은 메모리에서 생성하며 공개 승인 플래그는 false로 유지한다.
+- MAIN CITY 썸네일과 재생 문구에 480p 시연 영상을 연결했다. 김형석 요청으로 원본을 H.264 854×480 60fps로 변환하고 오디오를 유지했다. 전체 디코딩과 로컬 경로 확인 완료. GitHub 재생은 Push 후 확인한다.
+- 변경 파일 — `docs/assets/demo/pentagon-demo-480p.mp4`, `.gitattributes`, `CHANGELOG.md`, `README.md`, `START.cmd`, `backend/analytics_inspection.py`, `backend/snapshot.py`, `backend/synthetic_v2.py`, `frontend/assets/city-hub-v06.png`, `frontend/assets/pentagon.ico`, `frontend/fixtures/data_world.synthetic.json`, `frontend/fixtures/release_candidates.synthetic.json`, `frontend/index.html`, `frontend/js/chart-model.js`, `frontend/js/main.js`, `frontend/js/world-charts.js`, `frontend/js/world-loader.js`, `frontend/styles/main.css`, `run.py`, `runtime/r6-reset-fix1/CHANGELOG.md`, `runtime/r6-reset-fix1/PENTAGON_ALIGN01_R6_V2.html`, `runtime/r6-reset-fix1/SHA256SUMS`, `runtime/r6-reset-fix1/START.cmd`, `runtime/r6-reset-fix1/run.py`, `tests/frontend/browser_regression.py`, `tests/frontend/city_qa.html`, `tests/frontend/compatibility.mjs`, `tests/frontend/contract_regression.mjs`, `tests/frontend/g3-preview.mjs`, `tests/frontend/http_regression.py`, `tests/frontend/prepare_be_snapshot.py`, `tests/frontend/prepare_preview.py`, `tests/frontend/prepare_world_faults.py`, `tests/frontend/world_browser.mjs`, `tests/frontend/world_dom.mjs`, `tests/frontend/world_regression.mjs`, `tests/test_data_serving.py`, `tests/test_data_serving_v2.py`
+- G3 도시 이미지·아이콘, 테스트용 합성 JSON 2개, 분석 검사 모듈과 테스트를 포함했다. R6 RESET FIX1은 별도 폴더에 배치했다.
+- 검증 — G3 소스·자산 25개 해시 일치, HTTP 15개 경로 및 Node 로더 확인. R6 파일 4개 해시 및 HTTP 응답과 HTML 원본 일치. 별도 사본에서 Chrome으로 G3·R6 도시 진입, DATA WORLD 차트 메뉴 8개, 도시 복귀 및 CHOICE WORLD 4/12건(33.3%) 확인. R6는 ENTER 진입 성공, 인트로 건너뛰기 자동 클릭 시간 초과. 원격 Clone 실행은 별도 확인 대상. 원본 공백 9곳을 보존하고 R6 START.cmd의 CRLF를 유지하도록 해당 경로에만 Git 변환 예외를 적용했다.
+- 승인 — 김형석의 Feature Branch Commit·Push 지시. 실데이터 연동, 운영 배포 및 병합은 제외했다.
+
 ### Added
 
 - Task ID: DEV-01/02-README-SHOWCASE-01.

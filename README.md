@@ -78,9 +78,9 @@ INTRO에서 연구 질문을 소개하고 MAIN CITY를 중심으로 여섯 개�
 
 #### Website Demo — 웹사이트 시연 영상
 
-![웹사이트 시연 영상 썸네일 — MAIN CITY](docs/assets/screenshots/02-main-city.webp)
+[![웹사이트 시연 영상 썸네일 — MAIN CITY](docs/assets/screenshots/02-main-city.webp)](docs/assets/demo/pentagon-demo-480p.mp4?raw=true)
 
-시연 영상 링크는 별도의 공개 적격성 검토 및 승인 이후 제공됩니다.
+[▶ 웹사이트 시연 영상 보기 · 2분 46초 · 480p · 20.7 MB](docs/assets/demo/pentagon-demo-480p.mp4?raw=true)
 
 <!-- 승인된 공개 시연 영상 URL 확보 후 MAIN CITY 썸네일을 영상 링크로 연결. 원본 영상은 repository에 포함하지 않음. -->
 
@@ -333,6 +333,17 @@ R6 재빌드는 기존 build.py로 frozen ALIGN 입력을 생성한 뒤 RESET FI
 공개본에는 미승인 이미지, 원시·실데이터, 합성 Fixture, 내부 QA ZIP, 생성된 R6 HTML, 승인되지 않은 뉴스 콘텐츠를 포함하지 않습니다. 파일 단위 공개 적격성 및 의존성 검토 결과에 따라 전체 실행판은 BLOCKED로 유지합니다.
 
 ## 09. Getting Started — 설치 및 실행
+
+### 팀 공동 실행 방법 · Python 3.12
+
+저장소 루트에서 실행한다. 두 실행판은 표준 라이브러리만 사용하며 터미널에 표시된 127.0.0.1 주소(8080 또는 8081)에서 열린다. FastAPI와 DB는 별도 실행할 필요가 없다.
+
+- **발표용 R6 RESET FIX1** — `python runtime/r6-reset-fix1/run.py` 또는 해당 폴더의 `START.cmd`를 실행한다. 터미널에서 Enter로 종료한다. SHA256SUMS로 동결본을 확인할 수 있다.
+- **모듈형 G3 개발판** — `python run.py` 또는 루트의 `START.cmd`를 실행한다. 자동 열기를 끄려면 `python run.py --no-browser`를 사용한다. 도시에서 DATA WORLD와 CHOICE WORLD로 이동한다. Ctrl+C로 종료한다.
+
+G3는 합성 v2 응답을 메모리에서 생성한다. `frontend/fixtures`의 JSON은 기존 테스트용이다. R6는 이미지와 합성 예시를 내장한 독립 HTML이므로 G3 수정이 자동 반영되지 않는다. 합성 수치는 시장 분석 결과로 사용하지 않는다. 실데이터와 운영 배포는 보류한다.
+
+팀원은 최신 develop에서 업무별 브랜치를 만들고 CHANGELOG에 변경 사항을 기록한다. develop 대상 PR과 동료 검수 후 main 통합은 별도 승인한다.
 
 ### A. 공개 저장소 조회
 

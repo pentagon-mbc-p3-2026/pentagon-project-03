@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "project": "PENTAGON",
+  "scope": "synthetic_dev",
+  "generated_on_kst": "2026-12-21",
+  "charts": {
+    "release_candidates": [
+      {"year": 2017, "candidate_count": 10, "partial_year": false},
+      {"year": 2018, "candidate_count": 14, "partial_year": false},
+      {"year": 2019, "candidate_count": 0, "partial_year": false},
+      {"year": 2020, "candidate_count": 18, "partial_year": false},
+      {"year": 2021, "candidate_count": 11, "partial_year": false},
+      {"year": 2022, "candidate_count": 25, "partial_year": false},
+      {"year": 2023, "candidate_count": 19, "partial_year": false},
+      {"year": 2024, "candidate_count": 31, "partial_year": false},
+      {"year": 2025, "candidate_count": 27, "partial_year": false},
+      {"year": 2026, "candidate_count": 12, "partial_year": true}
+    ]
+  }
+}
