@@ -1,0 +1,1 @@
+"""PENTAGON backend package."""
