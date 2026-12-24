@@ -35,15 +35,15 @@ TEAM PENTAGON은 Steam 게임 시장의 공급 변화가 한국 소비자의 실
 
 ## 03. Team & Responsibilities — 팀 구성
 
-| 역할 | 담당 업무 |
-| --- | --- |
-| Team Leader / Data (1명) | 팀 운영, 데이터 수집·정제·검증, 공통 데이터셋 및 데이터 사전, 기사·저널, 발표자료 취합 |
-| Analytics (1명) | 통계 분석, Power BI, 시각화 및 수치 검증, 웹 시각화 교차 확인 |
-| Development (1명) | 시스템 설계, UI/UX, Frontend, Backend, 통합, GitHub 및 개발 QA |
-| News Content (2명) | AI 뉴스 영상 및 뉴스 콘텐츠 공동 제작·검수 |
-| All Members | 분야 간 교차 검수, 실제 사용자 확인, 발표 |
+| 이름 | 역할 | 담당 업무 |
+| --- | --- | --- |
+| 박찬흠 | Team Leader / Data | 팀 운영, 데이터 수집·정제·검증, 공통 데이터셋 및 데이터 사전, 기사·저널, 발표자료 취합 |
+| 김태윤 | Analytics | 통계 분석, Power BI, 시각화 및 수치 검증, 웹 시각화 교차 확인 |
+| 김형석 | Development | 시스템 설계, UI/UX, Frontend, Backend, 통합, GitHub 및 개발 QA |
+| 정세윤 · 이진욱 | News Content | AI 뉴스 영상 및 뉴스 콘텐츠 공동 제작·검수 |
+| 팀원 전원 | All Members | 분야 간 교차 검수, 실제 사용자 확인, 발표 |
 
-프로젝트 팀은 5명이며 강사는 교육·검수 역할을 수행합니다. ChatGPT(CT)와 Codex는 개발·검토·문서화·검증 지원에 활용했습니다. 연구 판단, 팀원 기여, 사용 권리, 승인 및 최종 검수는 사람이 책임집니다. 개인 이름은 팀의 공개 범위를 확인한 후 추가합니다.
+프로젝트 팀은 5명이며 강사는 교육·검수 역할을 수행합니다. ChatGPT(CT)와 Codex는 개발·검토·문서화·검증 지원에 활용했습니다. 연구 판단, 팀원 기여, 사용 권리, 승인 및 최종 검수는 사람이 책임집니다. 이름과 담당 업무는 MBC AI 데이터 저널리즘 수업 프로젝트의 기여 내역을 보여줍니다.
 
 ## 04. User Experience — R6 인터랙티브 웹
 
@@ -59,6 +59,72 @@ INTRO에서 연구 질문을 소개하고 MAIN CITY를 중심으로 여섯 개�
 | DATA LAB | DATA MATRIX | 데이터 기준·방법·검증 정보 | 합성 v2 Snapshot 연결 표시 확인 |
 
 위 기능은 내부 합성 실행판을 설명합니다. 이미지·데이터가 내장된 R6 전체 HTML과 콘텐츠는 공개 승인 범위 밖이며 Public Edition 실행판은 BLOCKED입니다.
+
+### Website Showcase — 내부 시연 화면
+
+아래 화면은 2026-12-24에 인계된 내부 시연 자료입니다. 합성 검증용 데이터 및 시연 콘텐츠를 포함하며 실제 시장 분석 결과, 공개 실행판 또는 운영 배포를 의미하지 않습니다. GitHub의 승인 개발 기반과 시연 화면은 별개입니다.
+
+#### MATRIX INTRO
+
+![MATRIX INTRO](docs/assets/screenshots/01-matrix-intro.webp)
+
+프로젝트의 핵심 연구 질문을 제시하고 ENTER를 통해 도시 탐색을 시작하는 도입 화면.
+
+#### MAIN CITY — CYBERPUNK CITY
+
+![MAIN CITY — CYBERPUNK CITY](docs/assets/screenshots/02-main-city.webp)
+
+도시의 여섯 개 콘텐츠 간판을 통해 데이터, 뉴스, 아카이브, 분석 공간으로 이동하는 탐색 허브.
+
+#### Website Demo — 웹사이트 시연 영상
+
+![웹사이트 시연 영상 썸네일 — MAIN CITY](docs/assets/screenshots/02-main-city.webp)
+
+시연 영상 링크는 별도의 공개 적격성 검토 및 승인 이후 제공됩니다.
+
+<!-- 승인된 공개 시연 영상 URL 확보 후 MAIN CITY 썸네일을 영상 링크로 연결. 원본 영상은 repository에 포함하지 않음. -->
+
+#### CITIZEN VOICES
+
+![CITIZEN VOICES](docs/assets/screenshots/03-citizen-voices.webp)
+
+시민 관점의 질문을 탐색하고 관련 데이터 콘텐츠로 연결되는 인터랙션.
+
+#### DATA WORLD
+
+![DATA WORLD](docs/assets/screenshots/04-data-world.webp)
+
+연도별 출시 후보와 여러 연구 지표를 인터랙티브 차트로 탐색하는 화면. 표시 수치는 합성 검증용 예시.
+
+#### CHOICE WORLD
+
+![CHOICE WORLD](docs/assets/screenshots/05-choice-world.webp)
+
+가격·언어 지원 등 조건에 따라 선택 범위가 어떻게 달라지는지 탐색하는 화면. 표시 수치는 합성 검증용 예시.
+
+#### NEWS STUDIO
+
+![NEWS STUDIO](docs/assets/screenshots/06-news-studio.webp)
+
+가격 및 한국어 지원 관점의 뉴스 기사로 접근하는 공간.
+
+#### NEWS CINEMA
+
+![NEWS CINEMA](docs/assets/screenshots/07-news-cinema.webp)
+
+뉴스 영상, 자막, 대본, AI 제작 정보에 접근하는 영상 시연 공간.
+
+#### JOURNAL ARCHIVE
+
+![JOURNAL ARCHIVE](docs/assets/screenshots/08-journal-archive.webp)
+
+뉴스저널 열람과 관련 자료 안내를 위한 아카이브 시연 공간.
+
+#### DATA LAB
+
+![DATA LAB](docs/assets/screenshots/09-data-lab.webp)
+
+출처, 분석 방법, 데이터 구조, 검증, 한계, 제작진 정보를 안내하는 공간.
 
 ### Data Visualization — C01~C08
 
