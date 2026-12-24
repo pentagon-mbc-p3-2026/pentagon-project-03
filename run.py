@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.dont_write_bytecode = True
+from backend.kingdom import verified_page
 from backend.snapshot import build_manifest, _json_bytes
 from backend.synthetic_v2 import synthetic_v2_bytes
 
@@ -21,7 +22,7 @@ TYPES = {".css": "text/css", ".js": "text/javascript", ".png": "image/png",
          ".ico": "image/x-icon"}
 
 
-def routes():
+def routes(g3=False):
     data = synthetic_v2_bytes()
     manifest = build_manifest(data, expected_schema_version=2)
     raw = _json_bytes(manifest)
@@ -29,6 +30,10 @@ def routes():
             or hashlib.sha256(raw).hexdigest() != "9afdb5b15a60876f684f51c9f26885db175bf68eca974bc936b1855d4c315f78"
             or hashlib.sha256(data).hexdigest() != "8141ee5d10bc0f70d3dabe9a33bd3fa8e30e65b0eb77bb1d2da6ab695bc6fadf"):
         raise ValueError("Unrecognized synthetic snapshot")
+    if not g3:
+        page = verified_page(ROOT / "kingdom-charts-2.html", raw,
+                             manifest["chart_data_path"], data)
+        return {"/": ("text/html; charset=utf-8", page)}
     page = (ROOT / "index.html").read_bytes()
     marker = b'<html lang="ko">'
     if page.count(marker) != 1:
@@ -48,8 +53,9 @@ def routes():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--g3", action="store_true", help="Open the original modular G3 preview")
     args = parser.parse_args()
-    files = routes()
+    files = routes(g3=args.g3)
 
     class Preview(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -72,7 +78,7 @@ def main():
             break
         except OSError:
             if port == 8081:
-                raise
+                raise SystemExit("Ports 8080 and 8081 are busy. Close one preview and retry.")
     with server:
         url = f"http://127.0.0.1:{port}/"
         print(url, flush=True)

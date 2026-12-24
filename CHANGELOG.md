@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+### DEV-01/02-CHOICE-DIMENSIONS · 2026-12-24 KST
+
+- 김형석 로컬 통합 요청 · 김태윤 전달본 · CT / Codex 지원 · `feat/full-synthetic-runtime-v02`
+- 변경 파일 — `frontend/kingdom-charts-2.html`, `frontend/THREE-LICENSE.txt`, `backend/kingdom.py`, `README.md`, `CHANGELOG.md`
+- 기존 왕국 차트를 포함하는 CHOICE DIMENSIONS를 적용했다. 로컬 통합본에서 Esc 종료 후 포인터 이탈 오류를 방지하고 CSP와 Backend 파일 해시를 갱신했다. 원본 ZIP 4개 해시 일치. 원본 HTML SHA-256 `4053a52f99ed4a6aff586924771c3502ba6edbb459bd5b98a548aa03e1481d52`.
+- Chrome 모션 감소 설정에서 C01–C08 전환, 세 차원 진입 및 Esc 복귀, 도시 복귀 확인. WebGL 차단 시 큐브 대체 표시, 선택 조건 네 조합 확인. 기존 합성 v2·Manifest 유지. 모바일, 일반 모션 품질 및 실데이터 연동은 미검증.
+
+### DEV-01/02-KINGDOM-CHARTS-2 · 2026-12-24 KST
+
+- 김형석 요청 · CT / Codex 지원 · 로컬 작업 브랜치 `feat/full-synthetic-runtime-v02`
+- 변경 파일 — `frontend/kingdom-charts-2.html`, `backend/kingdom.py`, `run.py`, `README.md`, `CHANGELOG.md`
+- 루트 실행 시 KINGDOM CHARTS 2를 제공하고 내장 데이터를 합성 v2 생성값과 대조한다. G3는 `--g3`로 유지한다. RESET FIX1과 FastAPI 계약은 유지한다.
+- 원본 패키지 4개 해시 확인. Chrome 모션 감소 설정에서 DATA WORLD 상단 C01–C08 전환과 도시 복귀, CHOICE WORLD 4/12건 확인. G3 경로 15개 구성과 데이터 불일치 차단 확인. 애니메이션 품질과 모바일은 미검증. 실데이터 연동과 운영 배포는 보류한다.
+
 ### DEV-01/02-FULL-SYNTHETIC-RUNTIME-INTEGRATION
 
 - 2026-12-24 KST · 김형석 · `feat/full-synthetic-runtime-v02` · AI 지원 CT / Codex
