@@ -37,3 +37,6 @@
 *.sqlite binary
 *.db binary
 *.pbix binary
+
+# Preserve the frozen R6 launcher checksum across platforms.
+runtime/r6-reset-fix1/START.cmd -text

@@ -1,0 +1,142 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PENTAGON · R4 HTTP QA</title><style>body{background:#09151a;color:#edf5f5;font:15px/1.6 system-ui;margin:22px}button{font:inherit;padding:8px;margin:3px;background:#16353b;color:white;border:1px solid #467579}main{display:flex;gap:22px;align-items:start;flex-wrap:wrap}iframe{border:0;background:#071017}section{overflow:auto;max-width:100%}td{padding:3px 9px;border-bottom:1px solid #274047}tr.pass td:last-child{color:#71e6c9}.fail{color:#ffad88}h1{font-size:22px}</style><h1>PENTAGON · R4 화면 검사 · QA v2</h1><p>합성 자료 전용 · 창 너비와 프로그램으로 발생시킨 이벤트를 검사합니다. 화면 폭별 55개 항목을 확인합니다. 실패 항목은 표 상단에 표시됩니다. 실제 기기 터치는 별도 검수합니다.</p><button value="1280,320,390">전체 검사</button><button value="320">320px</button><button value="390">390px</button><button value="1280">1280px</button><h2 id="status" role="status">준비 중</h2><main><section><iframe title="R3 화면" width="390" height="844"></iframe></section><table><thead><tr><th>폭</th><th>확인 항목</th><th>결과</th></tr></thead><tbody></tbody></table></main><script>(async function run(){
+const g3=location.pathname==='/g3-qa.html';
+if(g3)document.title=document.querySelector('h1').textContent='PENTAGON · G3 합성 v2 화면 검사';
+
+ const frame=document.querySelector('iframe'),label=document.querySelector('#status'),rows=document.querySelector('tbody');
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const buttons=Array.from(document.querySelectorAll('button'));
+ let errors=0,checks=0;
+ const log=(width,name,ok)=>{
+  const tr=rows.insertRow();for(const value of [width,name,ok?'PASS':'FAIL'])tr.insertCell().textContent=value;
+  tr.className=ok?'pass':'fail';checks++;if(!ok){errors++;rows.prepend(tr)}
+ };
+ async function open(width){
+  frame.width=width;frame.height=width===1280?800:844;
+  await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(Error('화면 로드 지연')),7000);
+   frame.onload=()=>{clearTimeout(timer);resolve()};frame.src=g3?"/g3/":"/";
+  });
+  const d=frame.contentDocument,w=frame.contentWindow,q=s=>d.querySelector(s);
+  const click=s=>q(s).click();
+  const change=(s,v)=>{q(s).value=String(v);q(s).dispatchEvent(new w.Event('change',{bubbles:true}))};
+  const visible=s=>!!q(s)?.getClientRects().length;
+  const check=(name,ok)=>log(width,name,ok);
+  check('화면 폭과 인트로',w.innerWidth===width&&visible('#intro')&&d.documentElement.scrollWidth<=width);
+  if(q("#motion-toggle").ariaPressed!=="true")click('#motion-toggle');check('모션 감소 켜짐',q('#motion-toggle').ariaPressed==='true'&&d.documentElement.classList.contains('motion-reduced'));
+  click('#enter-city');
+  const entry=width<=720?'#quick-data':'#world-sign';
+  check('도시와 진입 버튼',visible(entry)&&q('.city-stage img').naturalWidth>0);
+  click(entry);
+  for(let i=0;i<150&&!q('#C08')&&!visible('#error-state')&&!visible('#extra-error');i++)await sleep(40);
+  if(!q('#C08'))throw Error(q('#error-detail').textContent||q('#extra-error-detail').textContent||'차트 로드 실패');
+  check('8개 차트 및 가로 넘침',d.querySelectorAll('.chart-panel').length===8&&d.documentElement.scrollWidth<=width);
+  if(g3)check('합성 v2 동일 SHA-256',['#data-source','#extra-digest'].every(s=>q(s).textContent.includes('8141ee5d10bc0f70d3dabe9a33bd3fa8e30e65b0eb77bb1d2da6ab695bc6fadf')));
+  else check('두 합성 자료의 SHA-256',q('#data-source').textContent.includes('88d6226528f8f5814acfe814dd8743ad5697fb74b384166f2a329f58bcf7b869')&&q('#extra-digest').textContent.includes('79c9bceeaeeba8d07d56dbc31045b10a9b284b92fd6e59b2709a6e2db731c4c9'));
+  for(let i=1;i<=8;i++){
+   const id=i===1?'#chart-panel':'#C0'+i;
+   click('.chart-jump button:nth-child('+i+')');
+   const mark=q(id+(i===1?' .point':' .chart-mark'));
+   const jump=d.activeElement===q(id+' h2');
+   mark.focus();mark.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+   const tip=q(id+(i===1?' #tooltip':' .extra-tooltip'));
+   check('C0'+i+' 이동·포커스·값',jump&&visible(id+' svg')&&mark.getBoundingClientRect().width>0&&tip.textContent===mark.getAttribute('aria-label')&&q(id+' tbody tr'));
+  }
+  change('#start-year',2026);change('#end-year',2019);check('역순 연도 빈 상태',visible('#empty-state'));
+  click('#reset-filter');check('연도 복구와 부분연도',d.querySelectorAll('.point').length===10&&q('.point.partial'));
+  click('.skip-plot');check('장르 표로 건너뛰기',q('#C02 details').open&&d.activeElement===q('#C02 summary'));
+  change('#C02 select',2026);check('장르 한 해 '+(g3?3:10)+'행',d.querySelectorAll('#C02 tbody tr').length===(g3?3:10));
+  click('#C02 .extra-filters button');check('장르 복구',d.querySelectorAll('#C02 tbody tr').length===(g3?30:100));
+  const names=[...d.querySelectorAll('#C03 summary')].map(n=>n.textContent);
+  if(g3)check('가격 구간과 미확인',names.length===1&&q('#C03 .chart-note').textContent.includes('가격 미확인 3건'));else check('서로 다른 가격 표',names.length===2&&names[0]!==names[1]);
+  change('#C06 select',2019);if(g3)check('언어 2019년',q('#C06 tbody').textContent.includes('25.0%'));else check('언어 분모 0 미산출',q('#C06 tbody').textContent.includes('미산출')&&!q('#C06 circle'));
+  click('#C06 .extra-filters button');check('언어 연도 복구',q('#C06 select').value==='all');
+  check('리뷰 분모 0 제외',q('#C07 tbody').textContent.includes('미산출')&&d.querySelectorAll('#C07 circle').length===5);
+  for(const [s,n] of g3?[['#dw-budget',7],['#dw-menu',12],['#dw-budget',6],['#C08 .extra-filters button',4]]:[['#dw-budget',7],['#dw-menu',13],['#dw-budget',8],['#C08 .extra-filters button',5]]){
+   click(s);check('선택 '+n+'건',q('#C08 .chart-note').textContent.startsWith('선택 '+n+'건'));
+  }
+  click('#to-index');check('목차 복귀',d.activeElement===q('.chart-jump button'));
+  click('#back-city-bottom');check('도시 복귀',visible(entry)&&d.activeElement===q(entry));
+  d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));check('인트로 복귀',visible('#intro'));
+  click('#skip-intro');click(entry);
+  for(let i=0;i<150&&!q('#C08')&&!visible('#error-state')&&!visible('#extra-error');i++)await sleep(40);
+  check('재진입 후 차트 복원',visible('#C08')&&d.querySelectorAll('.chart-jump button').length===8&&d.querySelectorAll('.chart-panel').length===8);
+  click('#back-city-bottom');
+  const enter=id=>click(width<=720?'#quick-'+id:'#'+id+'-sign');
+  const fits=id=>visible('#'+id)&&d.documentElement.scrollWidth<=width&&d.activeElement===q('#'+id+'-title');
+  const back=id=>click('#'+id+' [data-city]');
+  check('간판 6개와 모션 감소',d.querySelectorAll('.world-hotspot').length===6&&[...d.querySelectorAll('.world-hotspot')].every(n=>w.getComputedStyle(n,'::after').animationName==='none'));
+  enter('choice');
+  for(let i=0;i<150&&!q('#choice-budget');i++)await sleep(40);
+  check('선택권 진입·비율',fits('choice')&&q('#choice-result strong')?.textContent===(g3?'33.3%':'38.5%'));
+  for(const [s,n,rate] of g3?[['#choice-budget',7,'58.3%'],['#choice-menu',12,'100.0%'],['#choice-budget',6,'50.0%'],['#choice-plot button',4,'33.3%']]:[['#choice-budget',7,'53.8%'],['#choice-menu',13,'100.0%'],['#choice-budget',8,'61.5%'],['#choice-plot button',5,'38.5%']]){
+   click(s);check('선택권 '+n+'건과 비율',q('#choice-result').textContent.includes('선택 가능 '+n+'건')&&q('#choice-result strong').textContent===rate);
+  }
+  click('#choice [data-chart="8"]');
+  for(let i=0;i<150&&!q('#C08');i++)await sleep(40);
+  check('C08 연결',visible('#world')&&d.activeElement===q('#C08-heading'));
+  click('#back-city-bottom');
+  // Start each transition from a deliberate selection, never just the reset value.
+  const counts=g3?{'00':12,'10':6,'01':7,'11':4}:{'00':13,'10':8,'01':7,'11':5};
+  async function ready(selector){
+    for(let i=0;i<150&&!visible(selector);i++)await sleep(40);
+    if(!visible(selector))throw Error(selector+' 로드 실패');
+  }
+  function setFilter(prefix,key){
+    ['budget','menu'].forEach((field,i)=>{
+      const id='#'+prefix+'-'+field;
+      if(q(id).checked!==(key[i]==='1'))click(id);
+    });
+  }
+  function checkFilter(prefix,key){
+    const panel=prefix==='dw'?'#C08':'#choice-plot';
+    const n=counts[key];
+    return ['budget','menu'].every((field,i)=>q('#'+prefix+'-'+field).checked===(key[i]==='1'))&&
+      q(panel+' .chart-note').textContent.startsWith('선택 '+n+'건')&&
+      [...d.querySelectorAll(panel+' polygon')].at(-1)?.getAttribute('aria-label').endsWith(' '+n+'건')&&
+      (prefix==='dw'||q('#choice-result strong').textContent===(100*n/counts['00']).toFixed(1)+'%');
+  }
+  enter('choice');await ready('#choice-budget');
+  for(const [key,reverse] of [['00','11'],['10','01'],['01','10'],['11','00']]){
+    setFilter('choice',key);
+    const start=checkFilter('choice',key);
+    click('#choice [data-chart="8"]');await ready('#dw-budget');
+    check('선택권 → C08 '+key,start&&checkFilter('dw',key));
+    if(key==='00'){
+      const labels=[...d.querySelectorAll('#C05 .unknown-label')];
+      check('C05 외부 스타일 및 흰색',!q('#C05 svg [style]')&&labels.length>0&&
+        labels.every(n=>w.getComputedStyle(n).fill==='rgb(255, 255, 255)'));
+    }
+    setFilter('dw',reverse);
+    const changed=checkFilter('dw',reverse);
+    click('#back-city');enter('choice');await ready('#choice-budget');
+    check('C08 → 도시 → 선택권 '+reverse,changed&&checkFilter('choice',reverse));
+  }
+  click('#choice-plot button');click('#choice [data-chart="8"]');await ready('#dw-budget');
+  check('선택권 초기화 전달',checkFilter('dw','11'));
+  setFilter('dw','00');click('#C08 .extra-filters button');click('#back-city');
+  enter('choice');await ready('#choice-budget');
+  check('C08 초기화 전달',checkFilter('choice','11'));
+  back('choice');
+  enter('studio');check('기사 목록',fits('studio')&&visible('#budget'));
+  click('[data-story="language"]');check('기사 전환',visible('#language')&&!visible('#budget'));
+  back('studio');enter('cinema');check('영상 미등록',fits('cinema')&&visible('.projection')&&!q('video'));
+  click('#cinema [data-article]');check('영상에서 기사 연결',visible('#budget')&&!visible('#language'));
+  back('studio');enter('archive');check('저널 미등록',fits('archive')&&visible('#pdf-state')&&!q('#archive a'));
+  back('archive');enter('lab');check('분석 방법',fits('lab')&&d.querySelectorAll('#lab dt').length===8);
+  back('lab');check('도시 포커스 복귀',visible('#city')&&d.activeElement===q(width<=720?'#quick-lab':'#lab-sign'));
+
+  w.scrollTo(0,0);
+ }
+ async function test(widths){
+  buttons.forEach(b=>b.disabled=true);checks=errors=0;rows.replaceChildren();
+  for(const width of widths){
+   label.textContent=width+'px 검사 중…';
+   try{await open(width)}catch(e){log(width,e.message,false)}
+  }
+  window.scrollTo(0,0);
+  label.textContent=checks+'개 실행 · 통과 '+(checks-errors)+'개 · 실패 '+errors+'개 · 예정 '+(widths.length*55)+'개';
+  label.style.color=errors?'#ffad88':'#77efd7';buttons.forEach(b=>b.disabled=false);
+ }
+ buttons.forEach(b=>b.onclick=()=>test(b.value.split(',').map(Number)));
+ await test([1280,320,390]);
+})()</script></html>
