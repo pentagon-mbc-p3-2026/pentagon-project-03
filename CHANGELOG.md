@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### 02 뉴스 연동 검수 도구 · 2026-12-28
+
+- 기사·PDF 연결과 조건별 집계를 운영 앱 변경 없이 대조하기 위해 scripts/news-review/에 로컬 예제, 어댑터, 검증 코드와 사용법을 추가했다.
+- 팀 검토용 입력 파일로 Node.js 27개 검사 및 Python 정상 입력과 오류 입력 5종 검사를 통과했다. 운영 접속 및 배포는 별도다. 원자료와 내부 콘텐츠는 포함하지 않는다.
+
 ### DEV-01/02-FULL-SYNTHETIC-RUNTIME-INTEGRATION
 
 - 2026-12-24 KST · 김형석 · `feat/full-synthetic-runtime-v02` · AI 지원 CT / Codex

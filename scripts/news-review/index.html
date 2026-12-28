@@ -1,0 +1,31 @@
+<!doctype html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PENTAGON | 스팀 게임 선택 조건</title>
+<style>*{box-sizing:border-box}body{background:#0c2133;color:#fff;font:17px/1.65 "Malgun Gothic",sans-serif;width:min(92%,900px);margin:4vh auto;word-break:keep-all}h1{font-size:clamp(26px,4vw,40px);line-height:1.35}small,a{color:#bcf99a}a,label{display:inline-block;padding:8px 12px;border:1px solid #789097;border-radius:8px;margin:4px 2px}section{background:#f5f8f1;color:#112635;padding:4%;margin:26px 0;border-radius:14px}output{display:block;font-weight:bold;font-size:32px;margin-top:16px}label:has(:checked){background:#c8fc87}details{padding:12px 0;border-bottom:1px solid #486270}summary,label{cursor:pointer}div{overflow:auto}table{border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{padding:6px 12px;border-bottom:1px solid #375368;text-align:left}th{color:#bcf99a}</style>
+<small>PENTAGON　/　내부 연동 검수 전용　·　R18</small>
+<h1>2만 원으로 한국어 메뉴가 있는 게임을 찾는다면?</h1>
+<p id="msg" role="status">자료 확인 중입니다. 파일로 직접 열었다면 안내문에 따라 로컬 서버에서 여세요.</p>
+<main hidden><section><label><input id="budget" type="checkbox" checked> 2만 원 이하</label><label><input id="menu" type="checkbox" checked> 한국어 메뉴 지원</label>
+<output aria-live="polite"></output><p id="counts"></p>한국 상점 54개 표본 기준이며 0원 표시도 예산에 포함합니다. 메뉴 지원과 자막 지원은 별도입니다.</section>
+<a href="news/Article.html">기사 읽기</a><a href="news/Article.pdf">기사 PDF</a><a href="news/Journal.pdf">뉴스저널 12쪽</a>
+<h2>연동 데이터 확인</h2>
+<p>출시 후보는 2026년 12월 13일까지 집계했습니다. 한국어 연도별 자료는 모집단이 다릅니다. 가격·언어 표본과 리뷰 표본도 별개입니다. 비율은 0~1 범위로 저장합니다.</p>
+<aside></aside></main>
+<script type="module">
+import {readR18,selectFilter} from './connect.mjs';
+const q=s=>document.querySelector(s);
+const names=['유료 가격 구간','한국어 기능별 지원','단계별 선택','조건별 선택','연도별 출시 후보','추가 콘텐츠 비용','누적 리뷰','연도별 한국어 지원','연도별 장르 비중'];
+const keys=['price_distribution','korean_support_by_feature','choice_funnel','choice_filter_combinations','release_candidates','dlc_cost_comparison','review_comparison','korean_support_by_year','genre_share_by_year'];
+function add(parent,tag,text){const a=document.createElement(tag);a.textContent=text??'';parent.append(a);return a}
+try{
+ const model=await readR18({mode:'team_internal_review',signal:AbortSignal.timeout(8000)});
+ const c=model.review.charts;
+ function show(){const r=selectFilter(model,q('#budget').checked,q('#menu').checked);
+ q('output').textContent=r.selected_count+' / '+r.sample_count+'개 · '+(100*r.selected_count/r.sample_count).toFixed(1)+'%';
+ q('#counts').textContent='해당 '+r.selected_count+'개 · 제외 '+r.excluded_known_count+'개 · 미확인 '+r.unknown_count+'개'}
+ keys.forEach((k,i)=>{const d=add(q('aside'),'details');add(d,'summary',names[i]+' · '+c[k].length+'행');
+ const table=add(add(d,'div'),'table'),tr=add(table,'tr'),cols=Object.keys(c[k][0]);
+ cols.forEach(col=>add(tr,'th',col));for(const row of c[k]){const r=add(table,'tr');cols.forEach(col=>add(r,'td',row[col]??'—'))}});
+ q('section').onchange=show;show();q('main').hidden=false;
+ q('#msg').textContent='검증 통과 · '+keys.length+'표 / '+keys.reduce((s,k)=>s+c[k].length,0)+'행 · 출시 후보 '+model.rows.reduce((s,r)=>s+r.candidate_count,0).toLocaleString('ko-KR')+'개';
+}catch(e){q('#msg').textContent='연동 중단 · '+e.message}
+</script></html>

@@ -1,0 +1,5 @@
+data/
+news/
+source/
+__pycache__/
+*.zip
